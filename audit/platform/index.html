@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://it-solutionsusa.github.io/audit/platform/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Platform — IT Solutions USA</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="A guided tour of the IT Solutions USA Audit Platform: audit plan, findings, a 128-control library, frameworks, ACL-style analytics, ITGC, risk and reports.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-solutionsusa.github.io/audit/platform/">
+<meta property="og:title" content="Audit Platform">
+<meta property="og:description" content="A guided tour of the IT Solutions USA Audit Platform: audit plan, findings, a 128-control library, frameworks, ACL-style analytics, ITGC, risk and reports.">
+<meta property="og:image" content="https://it-solutionsusa.github.io/audit/platform/img/01-dashboard.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+.sc{
+  
+  --ink:#0b0b0b;        /* page */
+  --panel:#141310;      /* raised surfaces */
+  --line:#2c271c;       /* hairlines */
+  --gold:#c9a858;       /* accent */
+  --gold-soft:#8f7a45;  /* secondary gold */
+  --text:#e8e2d0;       /* body */
+  --muted:#a59d88;      /* captions */
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+font-family:var(--body);color:var(--text)}
+.sc h1,.sc h2,.sc h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;color:var(--text)}
+.sc .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.sc p{margin:0}
+.sc .sc-hero{padding-block:28px 36px;display:grid;gap:22px;border-bottom:1px solid var(--line)}
+.sc .sc-hero h1{font-size:clamp(2.6rem, 6vw, 4.6rem);line-height:1.02;font-weight:700;letter-spacing:-.01em}
+.sc .sc-hero h1 em{font-style:italic;color:var(--gold);font-weight:600}
+.sc .lede{max-width:64ch;color:var(--text);font-size:1.12rem}
+.sc .by{color:var(--muted);font-size:.9rem}
+.sc .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-block:36px}
+.sc .fact{background:var(--ink);border:1px solid var(--line);border-top:2px solid var(--gold);padding:16px 16px 14px;display:grid;gap:4px;align-content:start}
+.sc .fact b{font-family:var(--display);font-size:2.2rem;font-weight:600;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.sc .fact span{font-size:.85rem;color:var(--muted)}
+.sc .cycle{display:grid;gap:18px;padding-block:24px 56px;border-bottom:1px solid var(--line)}
+.sc .cycle ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;counter-reset:s}
+.sc .cycle li{counter-increment:s;border-top:1px solid var(--gold-soft);padding-top:12px;display:grid;gap:4px}
+.sc .cycle li::before{content:"Step " counter(s);font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sc .cycle li strong{font-family:var(--display);font-size:1.35rem;font-weight:600}
+.sc .cycle li span{font-size:.9rem;color:var(--muted)}
+.sc section.mod{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start;padding-block:56px;border-bottom:1px solid var(--line)}
+.sc section.mod.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.sc section.mod.flip figure{order:2}
+.sc figure{margin:0;display:grid;gap:10px;min-width:0}
+.sc figure a{display:block;border:1px solid var(--gold-soft);line-height:0;background:var(--panel)}
+.sc figure a:hover{border-color:var(--gold)}
+.sc figure img{width:100%;height:auto;max-width:100%}
+.sc figcaption{font-size:.8rem;color:var(--muted)}
+.sc .copy{display:grid;gap:14px;min-width:0}
+.sc .copy h2{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.08}
+.sc .copy p{max-width:62ch}
+.sc .copy ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--text)}
+.sc .copy li::marker{color:var(--gold)}
+.sc .tag{font-family:var(--mono);font-size:.78rem;color:var(--gold);background:var(--panel);border:1px solid var(--line);padding:1px 6px;white-space:nowrap}
+.sc .fw{padding-block:56px;border-bottom:1px solid var(--line);display:grid;gap:20px}
+.sc .fw h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.sc .tbl{overflow-x:auto;border:1px solid var(--line)}
+.sc table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+.sc th{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-align:left;padding:12px 14px;border-bottom:1px solid var(--gold-soft);background:var(--panel)}
+.sc td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.sc td:first-child{font-weight:600;white-space:nowrap}
+.sc td:nth-child(2){color:var(--text)}
+.sc td:last-child{color:var(--muted)}
+.sc .safe{padding-block:56px;display:grid;gap:22px;border-bottom:1px solid var(--line)}
+.sc .safe h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.sc .safe .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.sc .safe .grid div{background:var(--ink);padding:20px;display:grid;gap:6px;align-content:start}
+.sc .safe .grid strong{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--gold)}
+.sc .safe .grid span{font-size:.92rem;color:var(--text)}
+.sc footer{padding-block:36px 56px;color:var(--muted);font-size:.85rem;display:grid;gap:6px}
+@media (max-width: 820px){.sc section.mod,.sc section.mod.flip{grid-template-columns:minmax(0,1fr);gap:22px}
+.sc section.mod.flip figure{order:0}
+.sc .sc-hero{padding-block:48px 28px}}
+@media (prefers-reduced-motion: no-preference){.sc figure a{transition:border-color .2s ease}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">IT Solutions USA</a>
+    <div class="tagline">IT Audit &middot; Security Engineering &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/" class="active">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/papers/">Papers</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+<main class="sc">
+<header class="sc-hero">
+  <span class="eyebrow">IT Solutions USA · Internal audit software</span>
+  <h1>The <em>Audit Platform</em></h1>
+  <p class="lede">One workspace for an IT audit from the annual plan to the signed report and the follow-up after it. Controls, evidence, findings, data analytics, risk and reporting live in the same encrypted store, and every change is written to an audit trail.</p>
+  <p class="by">Screens below are the live platform. Engagement names, findings and client data are blurred on purpose.</p>
+</header>
+
+<div class="facts" aria-label="Platform at a glance">
+  <div class="fact"><b>128</b><span>controls in 13 domains</span></div>
+  <div class="fact"><b>16</b><span>frameworks and regulations, full text</span></div>
+  <div class="fact"><b>45</b><span>ITGC controls in the ITGC program</span></div>
+  <div class="fact"><b>18</b><span>ready-made data analytics tests</span></div>
+  <div class="fact"><b>10</b><span>reports built from live data</span></div>
+</div>
+
+<section class="cycle" aria-labelledby="cycle-h">
+  <span class="eyebrow">How an engagement moves through it</span>
+  <h2 id="cycle-h" style="font-size:clamp(1.8rem,3.2vw,2.5rem)">Plan, test, report, follow up</h2>
+  <ol>
+    <li><strong>Plan</strong><span>Rank auditable entities by inherent risk and schedule the year.</span></li>
+    <li><strong>Scope</strong><span>Open an engagement and pull in the controls and frameworks it needs.</span></li>
+    <li><strong>Test</strong><span>Workpapers, evidence requests, data analytics and sign-offs per control.</span></li>
+    <li><strong>Report</strong><span>Rate the engagement and generate the executive report and registers.</span></li>
+    <li><strong>Follow up</strong><span>Track remediation, due dates and management responses to closure.</span></li>
+  </ol>
+</section>
+
+<section class="mod" aria-labelledby="m1">
+  <figure><a href="/audit/platform/img/01-dashboard.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/01-dashboard.jpg" alt="Audit Platform dashboard with engagement, testing and findings tiles" width="1600" height="1256" loading="lazy"></a><figcaption>Dashboard</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Dashboard</span><h2 id="m1">The state of the audit function on one screen</h2>
+  <p>Active engagements, the share of controls tested, workpapers reviewed, open and high-rated findings, overdue items and outstanding evidence requests. Each engagement row shows its phase, rating and a testing bar coloured by result: not tested, pass, partial, fail and not applicable.</p></div>
+</section>
+
+<section class="mod flip" aria-labelledby="m2">
+  <figure><a href="/audit/platform/img/02-plan.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/02-plan.jpg" alt="Audit universe and annual plan tables" width="1600" height="1256" loading="lazy"></a><figcaption>Audit plan</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Audit plan</span><h2 id="m2">Audit universe and annual plan</h2>
+  <p>The audit universe lists every auditable entity, system and process with its area, inherent risk, owner and last audit date. The annual plan schedules audits by year with planned hours and status, and links each line to the engagement that carries it out.</p></div>
+</section>
+
+<section class="mod" aria-labelledby="m3">
+  <figure><a href="/audit/platform/img/03-findings.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/03-findings.jpg" alt="Findings and follow-up register with status filters" width="1600" height="1256" loading="lazy"></a><figcaption>Findings and follow-up</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Findings</span><h2 id="m3">Every finding, from first draft to closure</h2>
+  <p>Findings are written in the standard form auditors and audit committees expect: condition, criteria, cause, effect and recommendation, with an owner, a due date and the controls they relate to.</p>
+  <ul><li>Status filters: <span class="tag">Open</span> <span class="tag">Provisional</span> <span class="tag">In remediation</span> <span class="tag">Closed</span> <span class="tag">Risk accepted</span></li><li>Overdue items surface on their own; rating filters for High, Medium and Low</li><li>Export to CSV for the audit committee pack</li></ul></div>
+</section>
+
+<section class="mod flip" aria-labelledby="m4">
+  <figure><a href="/audit/platform/img/04-control-library.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/04-control-library.jpg" alt="Control library with 128 controls in 13 domains" width="1600" height="1256" loading="lazy"></a><figcaption>Control library</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Control library</span><h2 id="m4">128 controls, each with its test and its evidence</h2>
+  <p>Thirteen domains, from vendor assurance and identity to payments, network edge, logging, resilience and data protection. Every control carries a risk rating, a test procedure, the evidence to collect and the standards it rests on, for example COBIT 2019 APO10, NIST CSF 2.0 GV.SC and PCI DSS v4.0.1 requirement 12.8.</p>
+  <ul><li>Printable catalog and CSV import and export</li><li>Search and filter by domain and risk</li></ul></div>
+</section>
+
+<section class="mod" aria-labelledby="m5">
+  <figure><a href="/audit/platform/img/05-minimum-standards.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/05-minimum-standards.jpg" alt="Minimum standards with met, partially met and not met counts" width="1600" height="1200" loading="lazy"></a><figcaption>Minimum standards</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Minimum standards</span><h2 id="m5">The baseline floor every site must meet</h2>
+  <p>A short list of minimum requirements, each mapped to the full controls behind it. Status is not typed in by hand: Met, Partially met and Not met come straight from the engagement's workpaper results, so the baseline report always matches the testing.</p></div>
+</section>
+
+<section class="fw" aria-labelledby="fw-h">
+  <span class="eyebrow">Frameworks and regulations</span>
+  <h2 id="fw-h">A full-text reference library, linked to the controls</h2>
+  <figure><a href="/audit/platform/img/06-frameworks.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/06-frameworks.jpg" alt="Frameworks and regulations library" width="1600" height="1200" loading="lazy"></a><figcaption>Each framework shows its version, how many requirements it has, how many the control program maps to, and where the text was retrieved.</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Framework</th><th>Full name</th><th>What it is for</th></tr></thead>
+    <tbody>
+      <tr><td>COBIT 2019</td><td>Control Objectives for Information and Related Technologies</td><td>Governance and management of enterprise IT, used to anchor control objectives.</td></tr>
+      <tr><td>NIST SP 800-53 r5</td><td>Security and Privacy Controls for Information Systems and Organizations, Rev. 5</td><td>The U.S. government's full control catalog in 20 families; the benchmark for detailed control testing.</td></tr>
+      <tr><td>NIST CSF 2.0</td><td>NIST Cybersecurity Framework 2.0</td><td>Outcome-based cybersecurity program in six functions: Govern, Identify, Protect, Detect, Respond, Recover.</td></tr>
+      <tr><td>CIS Controls v8</td><td>CIS Critical Security Controls v8</td><td>A prioritized set of 18 safeguard groups that stop the most common attacks.</td></tr>
+      <tr><td>PCI DSS v4.0.1</td><td>Payment Card Industry Data Security Standard</td><td>Required security for anyone who stores, processes or transmits cardholder data.</td></tr>
+      <tr><td>SOC 1</td><td>System and Organization Controls 1 (SSAE 18)</td><td>Service-organization controls that affect a user entity's financial reporting.</td></tr>
+      <tr><td>SOC 2</td><td>System and Organization Controls 2, Trust Services Criteria</td><td>Security, availability, processing integrity, confidentiality and privacy of a service provider.</td></tr>
+      <tr><td>SOC 3</td><td>System and Organization Controls 3</td><td>Public, general-use summary of a SOC 2 examination.</td></tr>
+      <tr><td>SOC for Cybersecurity</td><td>AICPA SOC for Cybersecurity</td><td>Reporting on an entity-wide cybersecurity risk management program.</td></tr>
+      <tr><td>SOC for Supply Chain</td><td>AICPA SOC for Supply Chain</td><td>Controls over producing, manufacturing or distributing goods.</td></tr>
+      <tr><td>2 CFR 200</td><td>Uniform Guidance: Uniform Administrative Requirements, Cost Principles and Audit Requirements for Federal Awards</td><td>Internal control and Single Audit rules for organizations that receive federal grants.</td></tr>
+      <tr><td>31 CFR (BSA)</td><td>Bank Secrecy Act regulations, Title 31 Chapter X</td><td>Anti-money-laundering programs, recordkeeping and suspicious activity reporting.</td></tr>
+      <tr><td>34 CFR Part 99</td><td>Family Educational Rights and Privacy Act (FERPA)</td><td>Privacy of education records at schools that receive U.S. Department of Education funds.</td></tr>
+      <tr><td>45 CFR 160 and 164</td><td>HIPAA Privacy, Security and Breach Notification Rules</td><td>Protection of health information held by covered entities and business associates.</td></tr>
+      <tr><td>SD-WAN Audit Standard</td><td>IT Solutions USA software-defined WAN audit standard</td><td>Audit criteria for SD-WAN orchestration, edges, segmentation and security services.</td></tr>
+      <tr><td>Policy Library</td><td>IT Solutions USA policy and standard templates</td><td>Model policies the control program can test an organization's own policies against.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="mod" aria-labelledby="m7">
+  <figure><a href="/audit/platform/img/07-data-analytics.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/07-data-analytics.jpg" alt="Data analytics import screen and script library" width="1600" height="1200" loading="lazy"></a><figcaption>Data analytics</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Data analytics</span><h2 id="m7">Import once, prove it was never changed</h2>
+  <p>Load CSV, TSV or text exports. The delimiter is detected, field types are inferred, and identifiers such as card and account numbers stay as text so leading zeros survive. The SHA-256 hash of every imported file is recorded as evidence, and the data is stored encrypted.</p>
+  <ul><li>Command log report: who ran what, on which table, with which result</li><li>Script library of 18 tests linked to each table</li></ul></div>
+</section>
+
+<section class="mod flip" aria-labelledby="m8">
+  <figure><a href="/audit/platform/img/09-analytics-workspace.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/09-analytics-workspace.jpg" alt="ACL-style audit analytics workspace with script editor and command line" width="1600" height="1200" loading="lazy"></a><figcaption>Audit Analytics workspace</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Audit Analytics workspace</span><h2 id="m8">An ACL-style command workspace</h2>
+  <p>Originals stay read-only; every command writes a new result table. Analysts type commands such as <span class="tag">SUMMARIZE ON Vendor_ID SUBTOTAL Amount</span> or run saved scripts line by line.</p>
+  <ul><li>Tests include duplicate and split payments, round amounts, weekend and after-hours activity, cut-off and backdating, vendor versus employee matches, payments after termination, orphan access, sequence gaps, Benford analysis, aging and vendor concentration</li></ul></div>
+</section>
+
+<section class="mod" aria-labelledby="m9">
+  <figure><a href="/audit/platform/img/10-itgc.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/10-itgc.jpg" alt="ITGC program control matrix with domains" width="1600" height="1200" loading="lazy"></a><figcaption>ITGC program</figcaption></figure>
+  <div class="copy"><span class="eyebrow">ITGC program</span><h2 id="m9">IT general controls, with sample sizes and sign-off</h2>
+  <p>A 45-control matrix across access to programs and data, change management, computer operations, program development, IT security and third-party management, with extra domains for Single Audit and nonprofit entities. Profiles focus the matrix on one obligation, such as card payments or a SOX-style review.</p>
+  <ul><li>SOC report reviews, contracts and SLAs, remediation tracker</li><li>Internal Control Assessment, method and sample-size guidance</li></ul></div>
+</section>
+
+<section class="mod flip" aria-labelledby="m10">
+  <figure><a href="/audit/platform/img/11-risk-heat-map.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/11-risk-heat-map.jpg" alt="Risk heat map, inherent and residual" width="1600" height="1200" loading="lazy"></a><figcaption>Risk and continuity: heat map</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Risk and continuity</span><h2 id="m10">Risk in dollars, before and after safeguards</h2>
+  <p>A risk register priced as annualized loss expectancy (ALE), a five-by-five heat map that shows each risk inherent and residual, a business impact analysis with recovery time and recovery point objectives (RTO and RPO), cyber KPIs and calculators.</p></div>
+</section>
+
+<section class="mod" aria-labelledby="m11">
+  <figure><a href="/audit/platform/img/08-reports.jpg" target="_blank" rel="noopener"><img src="/audit/platform/img/08-reports.jpg" alt="Reports list" width="1600" height="1200" loading="lazy"></a><figcaption>Reports</figcaption></figure>
+  <div class="copy"><span class="eyebrow">Reports</span><h2 id="m11">Reports generated from live data</h2>
+  <p>Every report is built from the current engagement, ready to print or open in Word.</p>
+  <ul><li>Executive audit report: rating, summary, findings, minimum-standards status, action plan and management response</li><li>Control catalog and minimum standards compliance</li><li>Findings register and corrective action follow-up</li><li>Workpaper status, evidence request list (PBC) and requests for management responses</li><li>Framework coverage and the data analytics log</li></ul></div>
+</section>
+
+<section class="safe" aria-labelledby="safe-h">
+  <span class="eyebrow">Built for audit evidence</span>
+  <h2 id="safe-h">Safeguards behind every screen</h2>
+  <div class="grid">
+    <div><strong>Encrypted at rest</strong><span>The data store is encrypted on disk and opens only after sign-in.</span></div>
+    <div><strong>Audit trail</strong><span>Every change, sign-off, attachment and export is recorded with who and when, newest first.</span></div>
+    <div><strong>Recycle bin</strong><span>Deleted records keep everything attached to them; restore puts them back exactly.</span></div>
+    <div><strong>Hashed evidence</strong><span>Imported data files carry a SHA-256 fingerprint so results can be traced to an unchanged source.</span></div>
+    <div><strong>Backups and integrity</strong><span>Full backups, restore, and verification of the audit trail from the settings screen.</span></div>
+    <div><strong>Read-only originals</strong><span>Analytics never edit imported data; every result is a new table.</span></div>
+  </div>
+</section>
+</main>
+  <footer class="site">
+    <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
+  </footer>
+</div>
+</body>
+</html>

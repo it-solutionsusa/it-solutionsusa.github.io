@@ -1,0 +1,275 @@
+<!--{"slug": "playbooks/hybrid-cloud-platform", "title": "Hybrid Cloud Platform: A Private Overlay WAN, Kubernetes and Everything as Code", "desc": "Capstone of the playbooks: a one-person, enterprise-style platform. A WireGuard overlay that behaves like a private Metro Ethernet service, a Kubernetes cluster spanning cloud and on-premises nodes, infrastructure and configuration as code, a private PKI, and one automation console."}-->
+    <span class="tag">Playbooks &middot; Capstone</span>
+    <h1>Hybrid Cloud Platform: A Private Overlay WAN, Kubernetes and Everything as Code</h1>
+    <p class="meta">Playbooks &middot; Part 6 &middot; November 2026 &middot; IT Solutions USA</p>
+
+<blockquote>The first five parts describe tools. This one describes the platform they live on: how a single engineer can run a small, enterprise-shaped environment across a home office and two clouds, with no administrative door open to the internet, every server described in code, and every change reversible.</blockquote>
+
+<p>The goal was simple to state and demanding to build. Any machine, including the main workstation, should be disposable: wipe it, rebuild it from code, and lose nothing. That single requirement forces almost every good practice in modern operations: a private network that does not depend on any one site, workloads that can move between machines, servers and configuration expressed as code, and trust (certificates) that is issued and controlled in-house.</p>
+
+<h2 id="overlay">1. The network: a private overlay WAN</h2>
+<p>Every machine (workstation, laptop, phone, cloud servers) is a member of one private WireGuard network. A small virtual machine in one cloud acts as the hub; every other member connects out to it. Members reach each other through the hub, and only traffic for the private range enters the tunnel (split tunnel), so normal internet use is unaffected.</p>
+
+<figure style="margin:22px 0">
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="ov-t" style="display:block;width:100%;height:auto;background:#0a0a0a;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+  <title id="ov-t">Hub-and-spoke WireGuard overlay connecting an office, mobile devices and two clouds</title>
+  <g font-family="Georgia, serif" fill="#e9e4d8" font-size="13">
+    <rect x="345" y="140" width="210" height="80" rx="10" fill="#191919" stroke="#c9a858"/>
+    <text x="450" y="170" text-anchor="middle" fill="#c9a858" font-size="15">Overlay hub</text>
+    <text x="450" y="190" text-anchor="middle">Cloud B, free-tier VM</text>
+    <text x="450" y="208" text-anchor="middle" fill="#9aa4b8" font-size="11">10.99.0.1 · public 203.0.113.10</text>
+    <g stroke="#c9a858" stroke-dasharray="6 4" stroke-width="2"><line x1="345" y1="160" x2="200" y2="70"/><line x1="345" y1="180" x2="190" y2="180"/><line x1="345" y1="200" x2="200" y2="290"/><line x1="555" y1="160" x2="700" y2="70"/><line x1="555" y1="180" x2="710" y2="180"/><line x1="555" y1="200" x2="700" y2="290"/></g>
+    <g fill="#121212" stroke="#5e4f2e"><rect x="30" y="40" width="200" height="56" rx="8"/><rect x="30" y="152" width="200" height="56" rx="8"/><rect x="30" y="262" width="200" height="56" rx="8"/><rect x="670" y="40" width="200" height="56" rx="8"/><rect x="670" y="152" width="200" height="56" rx="8"/><rect x="670" y="262" width="200" height="56" rx="8"/></g>
+    <g text-anchor="middle"><text x="130" y="64">Office workstation</text><text x="130" y="84" fill="#9aa4b8" font-size="11">10.99.0.11</text>
+    <text x="130" y="176">Laptop</text><text x="130" y="196" fill="#9aa4b8" font-size="11">10.99.0.12</text>
+    <text x="130" y="286">Phone</text><text x="130" y="306" fill="#9aa4b8" font-size="11">10.99.0.13</text>
+    <text x="770" y="64">Cloud A server</text><text x="770" y="84" fill="#9aa4b8" font-size="11">10.99.0.51 · K8s control plane</text>
+    <text x="770" y="176">Office K8s worker VM</text><text x="770" y="196" fill="#9aa4b8" font-size="11">10.99.0.52</text>
+    <text x="770" y="286">Web standby (Cloud B)</text><text x="770" y="306" fill="#9aa4b8" font-size="11">10.99.0.61</text></g>
+    <text x="450" y="345" text-anchor="middle" fill="#9aa4b8" font-size="11">All addresses in this article are illustrative (documentation ranges), not real.</text>
+  </g>
+</svg>
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">Hub-and-spoke overlay. Each member holds its own private key; joining the network means adding the member's public key on the hub.</figcaption>
+</figure>
+
+<h3>Is this like Metro Ethernet?</h3>
+<p>Functionally, yes, and the comparison is useful. A carrier Metro Ethernet (E-LAN) or MPLS L3VPN service gives an enterprise private addressing, any-to-any reachability between sites and isolation from the public internet. The overlay gives the same <em>logical</em> result. The difference is how it is built:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Carrier Metro Ethernet / MPLS VPN</th><th>This overlay (WireGuard)</th></tr></thead>
+<tbody>
+<tr><td>Private addressing, sites reach each other</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Isolation from the internet</td><td>Separate carrier circuits and labels</td><td>Cryptography: every packet encrypted and authenticated</td></tr>
+<tr><td>Layer</td><td>Layer 2 (E-LAN) or Layer 3 (L3VPN)</td><td>Layer 3 overlay on top of the public internet</td></tr>
+<tr><td>Topology</td><td>Any-to-any in the carrier core</td><td>Hub-and-spoke (members can also peer directly)</td></tr>
+<tr><td>SLA, bandwidth, QoS guarantees</td><td>Contracted</td><td>None; best effort over the internet</td></tr>
+<tr><td>New site</td><td>Order a circuit (weeks)</td><td>Add a public key (minutes)</td></tr>
+<tr><td>Cost</td><td>Monthly per circuit</td><td>Near zero (free-tier hub)</td></tr>
+</tbody></table></div>
+<p>The honest summary: a software-defined private WAN that provides the isolation of a dedicated circuit through encryption instead of physical separation. For a small business that is usually the better trade; for latency-critical or contractually guaranteed traffic, a carrier circuit still wins.</p>
+
+<h2 id="kubernetes">2. One Kubernetes cluster across cloud and office</h2>
+<p>Workloads run on a lightweight, production-grade Kubernetes distribution (k3s). The control plane lives on a cloud server that is always on. The office machine contributes a small, capped worker inside a Linux VM, joined over the overlay. Pod traffic between the two nodes is encrypted again by the cluster's own WireGuard backend, so it is protected even inside the private network.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Decision</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Control plane in the cloud</td><td>The cluster survives the office machine being switched off or rebuilt.</td></tr>
+<tr><td>Office worker tainted "use only if needed"</td><td>Workloads prefer the cloud; the workstation keeps its resources for its owner.</td></tr>
+<tr><td>Node addresses on the overlay</td><td>Nodes never talk to each other over the open internet.</td></tr>
+<tr><td>Secrets encrypted at rest; default-deny NetworkPolicies</td><td>A compromised app cannot read other apps' secrets or reach their ports.</td></tr>
+<tr><td>Per-app namespaces, requests and limits, location labels</td><td>Every resource is visible, attributable and bounded.</td></tr>
+</tbody></table></div>
+<p>Joining the second node is two flags away from a single-node install:</p>
+<pre><code># control plane (cloud server)
+k3s server --node-ip 10.99.0.51 --advertise-address 10.99.0.51 \
+           --flannel-backend wireguard-native --flannel-iface wg0 \
+           --secrets-encryption --write-kubeconfig-mode 600
+
+# worker (office VM), joining over the overlay
+k3s agent --server https://10.99.0.51:6443 --node-ip 10.99.0.52 \
+          --flannel-iface wg0 --node-taint workstation=only-if-needed:PreferNoSchedule</code></pre>
+
+<h3 id="migration">Moving live workloads off the workstation</h3>
+<p>The point of the cluster is to empty the workstation. Each application was moved one at a time, with the old copy kept stopped (not deleted) as a one-command rollback. Three details made the moves safe:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Problem</th><th>Solution</th></tr></thead>
+<tbody>
+<tr><td>The workstation is ARM, the cloud server is x86</td><td>Each image is rebuilt for <code>linux/amd64</code> and streamed straight into the node's container runtime (no public registry, nothing leaves the private network).</td></tr>
+<tr><td>Stateful apps must not lose a single write</td><td>Stop the old copy first (single writer), copy the state into a fresh persistent volume, compare checksums file by file, then start the new copy. Encrypted data moves as ciphertext; its key is only ever unlocked in memory by the owner's password.</td></tr>
+<tr><td>Same web address before and after</td><td>The local HTTPS front door keeps every name; only its upstream changes, with automatic retry so a brief network blip never shows an error page.</td></tr>
+</tbody></table></div>
+
+<figure style="margin:22px 0">
+<svg viewBox="0 0 900 250" role="img" aria-labelledby="rl-t" style="display:block;width:100%;height:auto;background:#0a0a0a;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+  <title id="rl-t">Request path from the workstation browser to an application running on the cloud node</title>
+  <defs><marker id="rl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9a858"/></marker></defs>
+  <g font-family="Georgia, serif" fill="#e9e4d8" font-size="13" text-anchor="middle">
+    <g fill="#121212" stroke="#5e4f2e"><rect x="20" y="80" width="150" height="70" rx="8"/><rect x="200" y="80" width="150" height="70" rx="8"/><rect x="380" y="80" width="160" height="70" rx="8"/><rect x="570" y="80" width="140" height="70" rx="8"/><rect x="740" y="80" width="140" height="70" rx="8"/></g>
+    <text x="95" y="110">Browser</text><text x="95" y="130" fill="#9aa4b8" font-size="11">https://app.example</text>
+    <text x="275" y="110">HTTPS front door</text><text x="275" y="130" fill="#9aa4b8" font-size="11">private-CA certificate</text>
+    <text x="460" y="110">Relay in the office VM</text><text x="460" y="130" fill="#9aa4b8" font-size="11">VPN-only traffic</text>
+    <text x="640" y="110">Overlay hub</text><text x="640" y="130" fill="#9aa4b8" font-size="11">10.99.0.1</text>
+    <text x="810" y="110" fill="#c9a858">App pod</text><text x="810" y="130" fill="#9aa4b8" font-size="11">cloud node 10.99.0.51</text>
+    <g stroke="#c9a858" stroke-width="2" marker-end="url(#rl-a)"><line x1="170" y1="115" x2="196" y2="115"/><line x1="350" y1="115" x2="376" y2="115"/><line x1="540" y1="115" x2="566" y2="115"/><line x1="710" y1="115" x2="736" y2="115"/></g>
+    <text x="275" y="60" fill="#9aa4b8" font-size="11">workstation</text><text x="460" y="60" fill="#9aa4b8" font-size="11">workstation VM</text><text x="725" y="60" fill="#9aa4b8" font-size="11">clouds</text>
+    <text x="450" y="200" fill="#9aa4b8" font-size="12">The workstation's own tunnel carried all of its internet traffic (full tunnel) and saturated the small hub;</text>
+    <text x="450" y="220" fill="#9aa4b8" font-size="12">routing app traffic through the VM's split tunnel removed the dropouts without touching the workstation's VPN.</text>
+  </g>
+</svg>
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">Same names, new home: the front door and certificates stay on the workstation, the application runs in the cloud.</figcaption>
+</figure>
+
+<p>A lesson worth recording: the first symptom was random TLS handshake timeouts. Packet size was the obvious suspect, but a controlled test (small and 60&nbsp;KB uploads failed at the same rate) ruled it out. The real cause was capacity: the workstation's tunnel sent <em>all</em> of its internet traffic through a free-tier hub. Measuring before changing anything saved a pointless MTU change.</p>
+
+<h3 id="ha">High availability: three votes, two copies, one tested failover</h3>
+<p>Two machines cannot fail over on their own. The cluster database (etcd) needs a majority, and with two members, losing either one leaves no majority. The fix is a third, tiny member that only votes. The result is a cluster that survives losing <em>any</em> one machine, with every application's data stored twice, on two different machines.</p>
+
+<figure style="margin:22px 0">
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="ha-t" style="display:block;width:100%;height:auto;background:#0a0a0a;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+  <title id="ha-t">Three-member control plane with a witness and two-way replicated storage between the cloud node and the office node</title>
+  <defs><marker id="ha-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a858"/></marker></defs>
+  <g font-family="Georgia, serif" fill="#e9e4d8" font-size="13" text-anchor="middle">
+    <rect x="40" y="40" width="250" height="190" rx="10" fill="#121212" stroke="#c9a858"/>
+    <text x="165" y="68" fill="#c9a858" font-size="15">Cloud node A</text><text x="165" y="88" fill="#9aa4b8" font-size="11">x86 · 2 vCPU / 16 GB · preferred</text>
+    <rect x="60" y="102" width="210" height="34" rx="6" fill="#191919" stroke="#5e4f2e"/><text x="165" y="124">API · scheduler · etcd vote</text>
+    <rect x="60" y="144" width="210" height="34" rx="6" fill="#191919" stroke="#5e4f2e"/><text x="165" y="166">apps (normal operation)</text>
+    <rect x="60" y="186" width="210" height="34" rx="6" fill="#191919" stroke="#5e4f2e"/><text x="165" y="208">storage replica 1</text>
+    <rect x="610" y="40" width="250" height="190" rx="10" fill="#121212" stroke="#c9a858"/>
+    <text x="735" y="68" fill="#c9a858" font-size="15">Office node B</text><text x="735" y="88" fill="#9aa4b8" font-size="11">ARM VM · 4 GB · standby</text>
+    <rect x="630" y="102" width="210" height="34" rx="6" fill="#191919" stroke="#5e4f2e"/><text x="735" y="124">API · scheduler · etcd vote</text>
+    <rect x="630" y="144" width="210" height="34" rx="6" fill="#191919" stroke="#5e4f2e" stroke-dasharray="5 4"/><text x="735" y="166">apps (only during failover)</text>
+    <rect x="630" y="186" width="210" height="34" rx="6" fill="#191919" stroke="#5e4f2e"/><text x="735" y="208">storage replica 2</text>
+    <rect x="345" y="250" width="210" height="62" rx="10" fill="#121212" stroke="#5e4f2e"/>
+    <text x="450" y="275" fill="#c9a858">Witness node C</text><text x="450" y="295" fill="#9aa4b8" font-size="11">always-free micro VM · etcd vote only</text>
+    <g stroke="#c9a858" stroke-width="2" fill="none"><line x1="270" y1="203" x2="630" y2="203" marker-start="url(#ha-a)" marker-end="url(#ha-a)"/></g>
+    <text x="450" y="195" fill="#9aa4b8" font-size="11">synchronous block replication (Longhorn)</text>
+    <g stroke="#c9a858" stroke-width="1.5" stroke-dasharray="6 4" fill="none"><line x1="270" y1="119" x2="630" y2="119"/><line x1="165" y1="230" x2="360" y2="262"/><line x1="735" y1="230" x2="540" y2="262"/></g>
+    <text x="450" y="111" fill="#9aa4b8" font-size="11">etcd quorum: 2 of 3 votes keep the cluster writable</text>
+  </g>
+</svg>
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">Everything between the nodes runs over the encrypted overlay. The office node stays nearly idle until it is needed.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Technology</th><th>What it guarantees</th></tr></thead>
+<tbody>
+<tr><td>Cluster state</td><td>k3s with embedded etcd, 3 voting members (converted live from single-node SQLite)</td><td>Survives the loss of any one machine; no external database to run.</td></tr>
+<tr><td>Data</td><td>Longhorn, 2 replicas per volume, hard anti-affinity</td><td>Every write lands on both machines; a copy is never on the same host twice.</td></tr>
+<tr><td>Placement</td><td>Preferred affinity for the cloud node, required set = cloud or office, 30&nbsp;s not-ready tolerance</td><td>Normal days cost the workstation nothing; outages move apps automatically.</td></tr>
+<tr><td>Images</td><td>Each app built for both x86 and ARM, loaded on both nodes</td><td>An app can start on either CPU architecture.</td></tr>
+<tr><td>Entry</td><td>HTTPS front door with ordered upstreams (any-node entrance first, direct path second)</td><td>The same name keeps working whichever node runs the app.</td></tr>
+</tbody></table></div>
+
+<h3 id="maps">Reading the cluster maps</h3>
+<p>The screenshots below come from Headlamp, the cluster's web console, taken during the live failover test described next. Node names and addresses are replaced with generic labels.</p>
+<figure style="margin:22px 0"><img src="/playbooks/img/hcp-map-namespaces.png" alt="Cluster map grouped by namespace: system services, storage, and three application namespaces with their volumes" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">Grouped by namespace. Each application lives in its own namespace with its own volumes; the small amber badges are warnings raised while a node was down.</figcaption></figure>
+<figure style="margin:22px 0"><img src="/playbooks/img/hcp-map-failover-by-node.png" alt="Cluster map grouped by node during the outage: the cloud node is down and the console itself now runs on the office node" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">Grouped by node, mid-outage: the cloud node is down, and the console you are looking at has already restarted on the office node, next to the storage components that will hand it the data.</figcaption></figure>
+<figure style="margin:22px 0"><img src="/playbooks/img/hcp-map-by-node.png" alt="Cluster map grouped by node after recovery: applications back on the cloud node, the office node idle" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">Grouped by node, after recovery: the applications are back on the cloud node and the office node returns to standby.</figcaption></figure>
+<figure style="margin:22px 0"><img src="/playbooks/img/hcp-map-storage-namespace.png" alt="The storage system namespace: Longhorn manager, UI, CSI drivers, engine image and instance manager" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">The storage system on its own: the manager and UI, the five CSI drivers, the engine image every volume runs, and the instance manager that hosts replicas.</figcaption></figure>
+<figure style="margin:22px 0"><img src="/playbooks/img/hcp-map-by-instance.png" alt="Cluster map grouped by instance: application deployments, storage drivers, Longhorn and Traefik" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px">Grouped by instance: every moving part of the platform on one screen.</figcaption></figure>
+
+<h3 id="interactions">Following the connections</h3>
+<p>Clicking any object on the map draws its relationships. Three of them explain most of the platform.</p>
+
+<figure style="margin:22px 0"><img src="/playbooks/img/hcp-graph-app.png" alt="Relationship graph of one application: Deployment to ReplicaSets to Pod, the Pod mounting three replicated volumes and exposed through a Service with Endpoints" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px"><strong>One application, end to end.</strong> The Deployment owns ReplicaSets (two remain after the failover: one per placement), the live ReplicaSet owns exactly one Pod, the Pod mounts three replicated volumes (<code>-ha</code>), and a Service publishes it through Endpoints. Moving the app between nodes changes only the Pod; every other link stays put.</figcaption></figure>
+
+<figure style="margin:22px 0"><img src="/playbooks/img/hcp-graph-storage.png" alt="Relationship graph of the storage manager: one DaemonSet with a Pod on each node, three NetworkPolicies and three Services with their Endpoints" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px"><strong>The storage control plane.</strong> A DaemonSet guarantees one manager Pod per storage node (two here). Each Pod sits behind three NetworkPolicies, so only the traffic Longhorn needs is allowed, and serves three Services: the backend API, the admission webhook that validates every storage change before Kubernetes accepts it, and the recovery backend used when a replica has to be rebuilt.</figcaption></figure>
+
+<figure style="margin:22px 0"><img src="/playbooks/img/hcp-graph-router.png" alt="Relationship graph of the HTTP router: Deployment, ReplicaSet, two Pods, Service and Endpoints" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px">
+<figcaption style="font-size:.85rem;color:var(--fg-dim);margin-top:8px"><strong>The router after recovery.</strong> One Traefik Pod behind one Service. During the outage this view briefly showed two Pods, the replacement serving while the copy on the failed node was cleaned up. The Service routes only to Pods that pass their readiness checks, which is why the switch is invisible to clients.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>On the map</th><th>Role, and how it interacts</th></tr></thead>
+<tbody>
+<tr><td><code>Deployment</code> audit-platform, markets-desk, headlamp</td><td>The applications. Each keeps exactly one copy (single writer); Kubernetes recreates it on a healthy node when its node fails.</td></tr>
+<tr><td><code>PersistentVolumeClaim</code></td><td>An app's request for storage. Longhorn answers it with a replicated block volume that follows the app between nodes.</td></tr>
+<tr><td><code>longhorn-manager</code>, <code>instance-manager</code>, <code>engine-image</code></td><td>Longhorn's control loop and data path: one engine per volume, writing synchronously to a replica on each node.</td></tr>
+<tr><td><code>csi-attacher / provisioner / resizer / snapshotter</code></td><td>The standard Container Storage Interface sidecars: create, attach, grow and snapshot volumes on Kubernetes' behalf.</td></tr>
+<tr><td><code>traefik</code>, <code>svclb-traefik</code>, <code>IngressClass</code></td><td>The in-cluster HTTP router and its per-node entry points.</td></tr>
+<tr><td><code>coredns</code>, <code>metrics-server</code></td><td>Service discovery (names to addresses) and live CPU/memory figures for scheduling and dashboards.</td></tr>
+<tr><td><code>NetworkPolicy</code></td><td>Firewall rules inside the cluster; storage components may talk only to what they need.</td></tr>
+</tbody></table></div>
+
+<h3 id="failover">The failover test, measured</h3>
+<p>Not a simulation: the cloud server was powered off while a script recorded the cluster state and the three web addresses every five seconds.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Time</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>T+0 s</td><td>Cloud node powered off. All three apps were running there.</td></tr>
+<tr><td>T+47 s</td><td>First web addresses stop answering.</td></tr>
+<tr><td>T+126 s</td><td>Cluster declares the node down (its node controller had to move to a surviving member first). The stateless console restarts on the office node and answers again: <strong>about 2 minutes</strong>.</td></tr>
+<tr><td>T+126 to 450 s</td><td>Data apps wait while Kubernetes refuses to move a volume until it is sure the dead node cannot still be writing to it (a deliberate safety delay).</td></tr>
+<tr><td>T+457 s</td><td>Volumes attach on the office node from its own replica; both data apps answer. <strong>Full recovery: 7 min 37 s, zero data lost.</strong></td></tr>
+</tbody></table></div>
+<p>The test exposed the next improvement: most of the recovery time is that safety delay. Marking a node <em>out of service</em> as soon as it is confirmed powered off (the Kubernetes non-graceful shutdown mechanism) lets volumes move immediately, bringing the data apps close to the 2-minute mark. Measuring first turned a vague "HA works" into a specific, fixable number.</p>
+
+
+
+<h2 id="iac">3. Infrastructure as code: the server is a file</h2>
+<p>The cloud server is not clicked together in a console. It is described in OpenTofu (the open-source Terraform), so it can be destroyed and recreated identically. The network definition does the security work before any software is installed:</p>
+<pre><code># Provider-neutral sketch of the network definition (resource names generalized)
+resource "cloud_network" "vpc" {
+  name                    = "platform-vpc"
+  auto_create_subnetworks = false      # no default "allow ssh/rdp from anywhere" rules
+}
+
+resource "cloud_firewall" "proxy_ssh" {           # the ONLY inbound rule
+  network       = cloud_network.vpc.name
+  source_ranges = [var.provider_access_proxy]     # provider's identity-aware proxy, not the internet
+  allow { protocol = "tcp"  ports = ["22"] }
+}
+
+resource "cloud_firewall" "deny_all_in" {
+  network       = cloud_network.vpc.name
+  priority      = 65000
+  source_ranges = ["0.0.0.0/0"]
+  deny { protocol = "all" }
+}</code></pre>
+<p>A first-boot script installs WireGuard, generates the private key <em>on the server</em> (it never leaves it) and publishes only the public key, so the hub can admit the new member. After creation, an external scan confirmed every port closed from the internet, while the server answered normally over the overlay.</p>
+
+<h2 id="config">4. Configuration as code: hardening with Ansible</h2>
+<p>Once a server exists, an Ansible playbook brings it to a known baseline. It is idempotent: a second run reports zero changes, which is how you know the state is stable rather than accidental.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Control</th><th>Implementation</th></tr></thead>
+<tbody>
+<tr><td>Host firewall (second layer)</td><td>ufw: default deny inbound; SSH only from the overlay and the provider's proxy</td></tr>
+<tr><td>Authentication</td><td>SSH keys only, no passwords, no root login; identities tied to the cloud account</td></tr>
+<tr><td>Brute-force protection</td><td>fail2ban, with the overlay range explicitly exempt so it can never lock out administration</td></tr>
+<tr><td>Accountability</td><td>auditd system audit log</td></tr>
+<tr><td>Patching</td><td>Unattended security updates, no surprise reboots</td></tr>
+<tr><td>Kernel</td><td>Redirect and source-route protection, SYN cookies, restricted kernel pointers</td></tr>
+</tbody></table></div>
+<pre><code>- name: Brute-force protection that can never lock out the overlay
+  ansible.builtin.copy:
+    dest: /etc/fail2ban/jail.d/platform.local
+    content: |
+      [DEFAULT]
+      ignoreip = 127.0.0.1/8 ::1 10.99.0.0/24
+      bantime  = 1h
+      maxretry = 5
+      [sshd]
+      enabled = true
+      backend = systemd</code></pre>
+
+<h2 id="pki">5. A private PKI instead of ad-hoc certificates</h2>
+<p>Internal services use certificates from an in-house certificate authority (EJBCA). One root, trusted once per device, makes every certificate it issues trusted automatically: no browser warnings, no per-service exceptions, and revocation in one place.</p>
+<p>A practical lesson came from HSTS. The public website correctly tells browsers to always use HTTPS for the domain <em>and all subdomains</em>, so internal names under the same domain cannot be served over plain HTTP. The fix was a small local HTTPS front door: it answers on a private loopback address with a certificate from the internal CA and forwards to each internal application, translating only its own origin for apps with strict cross-origin checks. The public site keeps its HSTS policy; the internal names work; nothing is exposed.</p>
+<p>Why not a free public CA such as Let's Encrypt for everything? Public CAs issue certificates <em>for names</em>, not CA certificates that let you issue your own; and publicly logged certificates would list internal host names. Internal trust stays internal.</p>
+
+<h2 id="console">6. One console for everything</h2>
+<p>All operations run from one web console (Semaphore): scripts, Ansible playbooks and OpenTofu stacks, by button or on a schedule, each run logged. Destructive actions are gated: creating cloud resources shows the plan and waits for an explicit confirmation; destroying them requires typing a confirmation word. Every script's code is versioned automatically, with the original kept forever and one-click restore, so an edit is never a risk.</p>
+
+<h2 id="principles">7. Principles</h2>
+<ul>
+<li><strong>No administrative door on the internet.</strong> Management is overlay-only; public websites are published through an outbound tunnel, so nothing listens publicly.</li>
+<li><strong>Two layers of firewall</strong> (provider and host), and the overlay is never blocked by either.</li>
+<li><strong>Everything as code:</strong> servers (OpenTofu), configuration (Ansible), workloads (Kubernetes manifests, Dockerfiles).</li>
+<li><strong>Every change reversible:</strong> backups before changes, versioned scripts, rollback paths documented next to each change.</li>
+<li><strong>Least privilege:</strong> non-root containers, read-only filesystems, resource limits, isolated namespaces.</li>
+<li><strong>Measure, don't assume:</strong> every claim in this article (closed ports, idempotent runs, blocked cross-app traffic) was tested, not inferred.</li>
+</ul>
+
+<h2 id="controls">Controls covered</h2>
+<ul>
+<li><strong>SC-7</strong> Boundary Protection &middot; <strong>SC-8 / SC-13</strong> Transmission Confidentiality, Cryptographic Protection</li>
+<li><strong>SC-12 / SC-17</strong> Key Management, Public Key Infrastructure Certificates</li>
+<li><strong>AC-17</strong> Remote Access &middot; <strong>IA-2 / IA-5</strong> Authentication, Authenticator Management</li>
+<li><strong>CM-2 / CM-3 / CM-6</strong> Baseline Configuration, Change Control, Configuration Settings</li>
+<li><strong>CP-7 / CP-9 / CP-10</strong> Alternate Processing Site, System Backup, System Recovery (tested failover)</li>
+<li><strong>SI-2</strong> Flaw Remediation &middot; <strong>AU-2 / AU-12</strong> Event Logging</li>
+</ul>
+<div class="share-bar" style="margin:34px 0 18px;padding:18px 20px;border:1px solid hsl(43 45% 56% / .35);border-radius:12px;background:hsl(220 40% 12% / .5)">
+<p style="margin:0 0 10px;color:var(--fg)"><strong>Build notes like this, as they happen.</strong> New parts of the series land as the platform grows.</p>
+<a href="https://github.com/it-solutionsusa" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem;background:transparent;cursor:pointer;font-family:inherit;background:hsl(43 45% 56% / .12)" rel="noopener">Follow on GitHub</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fit-solutionsusa.github.io%2Fplaybooks%2Fhybrid-cloud-platform" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem;background:transparent;cursor:pointer;font-family:inherit" rel="noopener" target="_blank">Share on LinkedIn</a>
+<a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fit-solutionsusa.github.io%2Fplaybooks%2Fhybrid-cloud-platform&amp;text=Hybrid%20Cloud%20Platform%3A%20a%20private%20overlay%20WAN%2C%20HA%20Kubernetes%20across%20cloud%20and%20office%2C%20and%20a%20measured%20failover" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem;background:transparent;cursor:pointer;font-family:inherit" rel="noopener" target="_blank">Share on X</a>
+<a href="mailto:?subject=Hybrid%20Cloud%20Platform&amp;body=https%3A%2F%2Fit-solutionsusa.github.io%2Fplaybooks%2Fhybrid-cloud-platform" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem;background:transparent;cursor:pointer;font-family:inherit">Email</a>
+<button type="button" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem;background:transparent;cursor:pointer;font-family:inherit" onclick="navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{this.textContent='Link copied'})">Copy link</button>
+</div>
+<p style="font-size:.85rem;color:var(--fg-dim)">All systems described are owned and operated by the author. Addresses, host names, account identifiers, provider details, counts and configuration values have been replaced or generalized; diagrams are illustrations and console screenshots are relabeled. Code samples are released under the <a href="/license">MIT License</a>; text and figures &copy; IT Solutions USA, all rights reserved. Previous: <a href="/playbooks/threat-hunting">Part 5, Threat Hunting</a>. Back to the <a href="/playbooks/">Playbooks</a> <a href="/papers/">Papers</a>.</p>

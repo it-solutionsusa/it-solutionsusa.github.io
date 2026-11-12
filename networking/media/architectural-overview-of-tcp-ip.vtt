@@ -1,0 +1,361 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:05.244
+This is an architectural overview of the TCP/IP protocol suite.
+
+2
+00:00:05.594 --> 00:00:12.506
+Where it came from, how its four layers fit together, and what each core protocol does as data travels from one host to another.
+
+3
+00:00:14.633 --> 00:00:25.236
+The Transmission Control Protocol and Internet Protocol, TCP/IP, is the suite of protocols that lets computers communicate across wide area networks and the Internet.
+
+4
+00:00:25.586 --> 00:00:35.741
+Its development began in the late nineteen sixties and early seventies, funded by the United States Department of Defense, through its Advanced Research Projects Agency, DARPA.
+
+5
+00:00:36.091 --> 00:00:43.045
+DARPA experimented with packet switching: data is broken into blocks, and each block finds its own way across the network.
+
+6
+00:00:45.167 --> 00:00:46.895
+The milestones came quickly.
+
+7
+00:00:47.245 --> 00:00:52.429
+In nineteen seventy, ARPANET hosts adopted the Network Control Protocol, N C P.
+
+8
+00:00:52.779 --> 00:01:00.544
+In nineteen seventy two, the first Telnet specification was published as RFC 318, for remote terminal access.
+
+9
+00:01:00.894 --> 00:01:06.825
+In nineteen seventy three, the File Transfer Protocol followed, in RFC 454.
+
+10
+00:01:07.175 --> 00:01:17.457
+In nineteen seventy four, RFC 675 specified TCP, the Transmission Control Program, at the heart of what became TCP/IP.
+
+11
+00:01:17.807 --> 00:01:24.997
+In nineteen eighty one, RFC 791 defined the Internet Protocol, its addressing and its routing.
+
+12
+00:01:25.347 --> 00:01:33.389
+In nineteen eighty two, the Defense Communications Agency and ARPA adopted TCP and IP as the standard for military networks.
+
+13
+00:01:33.739 --> 00:01:38.433
+In nineteen eighty three, ARPANET switched from N C P to TCP/IP.
+
+14
+00:01:38.783 --> 00:01:44.052
+And in nineteen eighty four, the Domain Name System arrived, so that hosts could be found by name.
+
+15
+00:01:46.167 --> 00:01:54.316
+Requests for Comments from the early nineteen eighties show that when TCP/IP was standardized, it was a Department of Defense standard.
+
+16
+00:01:54.666 --> 00:01:59.765
+RFC 760 is titled: DoD Standard Internet Protocol.
+
+17
+00:02:00.115 --> 00:02:05.149
+RFC 761: DoD Standard Transmission Control Protocol.
+
+18
+00:02:05.499 --> 00:02:14.246
+And RFC 810: DoD Internet Host Table Specification. Before DNS, every host kept a table of names and addresses.
+
+19
+00:02:14.596 --> 00:02:27.097
+RFC 791 and RFC 793 later replaced 760 and 761, and they remain the foundation of IP and TCP today.
+
+20
+00:02:29.200 --> 00:02:36.005
+The Internet Protocol is designed for use in interconnected systems of packet-switched computer communication networks.
+
+21
+00:02:36.355 --> 00:02:40.899
+It transmits blocks of data, called datagrams, from sources to destinations.
+
+22
+00:02:41.249 --> 00:02:45.879
+Sources and destinations are hosts, identified by fixed-length addresses.
+
+23
+00:02:46.229 --> 00:02:52.629
+And IP provides for fragmentation and reassembly of long datagrams, when they must pass through small packet networks.
+
+24
+00:02:54.733 --> 00:02:57.827
+TCP/IP is organized in four layers.
+
+25
+00:02:58.177 --> 00:03:01.526
+At the bottom, the network interface layer puts frames on the wire.
+
+26
+00:03:01.876 --> 00:03:07.615
+Above it, the internet layer moves datagrams between networks, with IP, ICMP and ARP.
+
+27
+00:03:07.965 --> 00:03:12.743
+The transport layer gives applications a conversation, with TCP and UDP.
+
+28
+00:03:13.093 --> 00:03:21.840
+And at the top, the application layer is where protocols such as HTTP, DNS, FTP and Telnet live, reached through the sockets interface.
+
+29
+00:03:23.967 --> 00:03:27.764
+As data moves down the stack, each layer wraps it in its own header.
+
+30
+00:03:28.114 --> 00:03:32.914
+TCP adds a header with ports and sequence numbers, and the result is a segment.
+
+31
+00:03:33.264 --> 00:03:37.659
+IP adds a header with the source and destination addresses: a datagram.
+
+32
+00:03:38.009 --> 00:03:42.958
+The network interface adds a frame header and a trailer, with hardware addresses and a checksum.
+
+33
+00:03:43.308 --> 00:03:48.769
+At the receiving host the process runs in reverse, each layer removing the header its peer added.
+
+34
+00:03:50.900 --> 00:03:52.564
+Here is the IP header.
+
+35
+00:03:52.914 --> 00:04:00.082
+Every datagram carries a time to live, the protocol of the layer above, a header checksum, and the source and destination addresses.
+
+36
+00:04:00.432 --> 00:04:04.485
+Nothing is set up in advance. Each datagram is delivered on its own.
+
+37
+00:04:04.835 --> 00:04:09.763
+IP makes no promise that a datagram arrives, arrives once, or arrives in order.
+
+38
+00:04:10.113 --> 00:04:12.225
+That is the job of the layers above.
+
+39
+00:04:14.333 --> 00:04:17.640
+When a datagram reaches a router, IP does four things.
+
+40
+00:04:17.990 --> 00:04:24.539
+It decrements the time to live, and discards the datagram if it reaches zero, so a loop cannot circulate it forever.
+
+41
+00:04:24.889 --> 00:04:28.473
+It calculates a new header checksum, because the header has changed.
+
+42
+00:04:28.823 --> 00:04:32.237
+It finds the next hop, and obtains that hop's hardware address.
+
+43
+00:04:32.587 --> 00:04:36.448
+And it forwards the datagram, one step closer to its destination.
+
+44
+00:04:38.567 --> 00:04:42.471
+Networks carry different maximum frame sizes, called the M T U.
+
+45
+00:04:42.821 --> 00:04:48.815
+Suppose a four thousand byte datagram must cross an Ethernet link with an M T U of fifteen hundred bytes.
+
+46
+00:04:49.165 --> 00:04:51.405
+IP splits it into three fragments.
+
+47
+00:04:51.755 --> 00:04:57.003
+Each fragment carries the same identification number, so the receiver knows they belong together.
+
+48
+00:04:57.353 --> 00:05:08.276
+A more fragments flag marks every piece except the last, and the fragment offset, counted in units of eight bytes, says where each piece belongs: zero, one eighty five, and three seventy.
+
+49
+00:05:08.626 --> 00:05:11.186
+Only the destination host reassembles them.
+
+50
+00:05:11.536 --> 00:05:17.211
+Today, most hosts avoid fragmentation by discovering the smallest M T U on the path first.
+
+51
+00:05:19.333 --> 00:05:25.712
+On a local network, frames are delivered by hardware address, not by IP address. ARP connects the two.
+
+52
+00:05:26.062 --> 00:05:34.638
+A host that needs to reach 192.0.2.1 broadcasts a question to every host on the link: who has this address?
+
+53
+00:05:34.988 --> 00:05:37.356
+The owner replies with its hardware address.
+
+54
+00:05:37.706 --> 00:05:43.573
+And the answer is kept in the ARP cache, so the next datagram goes out at once, with no question asked.
+
+55
+00:05:45.700 --> 00:05:50.756
+ICMP is IP's messenger. It reports problems and answers diagnostics.
+
+56
+00:05:51.106 --> 00:05:54.647
+Echo request and echo reply are what the ping command uses.
+
+57
+00:05:54.997 --> 00:05:59.349
+Destination unreachable reports that a network, host or port cannot be reached.
+
+58
+00:05:59.699 --> 00:06:05.907
+Time exceeded is sent when a time to live runs out, and traceroute uses it to reveal every router along a path.
+
+59
+00:06:06.257 --> 00:06:08.924
+Source quench once asked a sender to slow down.
+
+60
+00:06:09.274 --> 00:06:12.986
+It was retired in twenty twelve, because it did more harm than good.
+
+61
+00:06:15.100 --> 00:06:20.199
+At the transport layer, UDP, the User Datagram Protocol, is the lightweight choice.
+
+62
+00:06:20.549 --> 00:06:23.429
+It is connectionless, and delivery is not guaranteed.
+
+63
+00:06:23.779 --> 00:06:28.536
+Its header is only eight bytes: source port, destination port, length and checksum.
+
+64
+00:06:28.886 --> 00:06:34.646
+That makes it ideal when speed matters more than perfection: DNS queries, voice, video and streaming.
+
+65
+00:06:36.767 --> 00:06:42.953
+TCP, the Transmission Control Protocol, is connection oriented, and provides reliable delivery.
+
+66
+00:06:43.303 --> 00:06:46.994
+Before any data flows, the two hosts perform a three way handshake.
+
+67
+00:06:47.344 --> 00:06:49.136
+The client sends SYN.
+
+68
+00:06:49.486 --> 00:06:51.961
+The server answers with SYN ACK.
+
+69
+00:06:52.311 --> 00:06:54.529
+And the client confirms with ACK.
+
+70
+00:06:54.879 --> 00:07:01.621
+From then on, every byte has a sequence number, the receiver acknowledges what it receives, and anything lost is sent again.
+
+71
+00:07:01.971 --> 00:07:06.515
+Applications see a reliable, ordered byte stream, and never the packets underneath.
+
+72
+00:07:08.633 --> 00:07:15.161
+With Windows NT 4.0, Microsoft built TCP/IP in as a core networking protocol.
+
+73
+00:07:15.511 --> 00:07:21.719
+It offered universal compatibility: a standard, routable protocol supported across operating systems.
+
+74
+00:07:22.069 --> 00:07:26.485
+Cross platform connectivity, with utilities such as FTP and Telnet.
+
+75
+00:07:26.835 --> 00:07:31.507
+Scalability, through the Windows Sockets interface, for client server applications.
+
+76
+00:07:31.857 --> 00:07:38.343
+And access to the Internet itself, connecting research institutions, government agencies and enterprises worldwide.
+
+77
+00:07:40.467 --> 00:07:46.632
+No single organization owns or controls the Internet, but several oversee its protocols and standards.
+
+78
+00:07:46.982 --> 00:07:53.425
+The Internet Society, founded in nineteen ninety two, promotes the development and adoption of Internet technologies.
+
+79
+00:07:53.775 --> 00:07:57.337
+The Internet Architecture Board is its technical advisory group.
+
+80
+00:07:57.687 --> 00:08:01.783
+The Internet Engineering Task Force develops and maintains the protocols.
+
+81
+00:08:02.133 --> 00:08:05.525
+The Internet Research Task Force works on long term research.
+
+82
+00:08:05.875 --> 00:08:10.995
+And the Internet Assigned Numbers Authority manages addresses and protocol identifiers.
+
+83
+00:08:13.100 --> 00:08:21.185
+TCP/IP standards are published as Requests for Comments, developed by consensus. Each RFC keeps its number forever.
+
+84
+00:08:21.535 --> 00:08:29.215
+A revision is published as a new RFC, the way RFC 791 replaced RFC 760.
+
+85
+00:08:29.565 --> 00:08:36.520
+Requirement levels tell implementers what matters: required, recommended, elective, limited use, and not recommended.
+
+86
+00:08:36.870 --> 00:08:43.099
+A specification matures in stages: proposed standard, draft standard, and finally Internet standard.
+
+87
+00:08:43.449 --> 00:08:49.060
+Since twenty eleven, the process has used just two levels: proposed standard, and Internet standard.
+
+88
+00:08:51.167 --> 00:08:55.007
+TCP/IP remains the cornerstone of modern networking.
+
+89
+00:08:55.357 --> 00:09:03.826
+Four layers, a handful of core protocols, and one simple idea: move independent datagrams, and let the endpoints take care of reliability.
+
+90
+00:09:04.176 --> 00:09:10.981
+Written down as a Department of Defense standard more than forty years ago, it still carries almost every connection on Earth.

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://it-solutionsusa.github.io/ethical-hacking/part-17-shared-responsibility-shared-risk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Responsibility, Shared Risk · Ethical Hacking Series, Part 17 — IT Solutions USA</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Ethical Hacking Series, part 17: Shared Responsibility, Shared Risk. Where cloud breaches really come from, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://it-solutionsusa.github.io/ethical-hacking/part-17-shared-responsibility-shared-risk">
+<meta property="og:title" content="Shared Responsibility, Shared Risk · Ethical Hacking Series, Part 17">
+<meta property="og:description" content="Ethical Hacking Series, part 17: Shared Responsibility, Shared Risk. Where cloud breaches really come from, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:image" content="https://it-solutionsusa.github.io/ethical-hacking/media/part-17.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">IT Solutions USA</a>
+    <div class="tagline">IT Audit &middot; Security Engineering &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/papers/">Papers</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  
+<main>
+<span class="tag">Ethical Hacking Series &middot; Beyond the Office Network</span>
+<h1>Part 17 &middot; Shared Responsibility, Shared Risk</h1>
+<p class="meta">Where cloud breaches really come from &middot; narrated video, 0 min 59 s, captions (CC) &middot; IT Solutions USA</p>
+<video controls playsinline preload="metadata" poster="/ethical-hacking/media/part-17.jpg" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000;margin:14px 0 12px">
+      <source src="/ethical-hacking/media/part-17.mp4" type="video/mp4">
+      <track kind="captions" src="/ethical-hacking/media/part-17.vtt" srclang="en" label="English">
+    </video>
+<h2>What you will learn</h2><ul><li>Understand cloud models and shared responsibility</li><li>See misconfiguration, identity, and storage exposure</li><li>Secure cloud the way it actually fails</li></ul>
+<h2>Key ideas</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 22px"><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">IaaS/PaaS/SaaS</b><span style="font-size:.85rem">how much you still own</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Shared responsibility</b><span style="font-size:.85rem">provider vs customer</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Misconfiguration</b><span style="font-size:.85rem">the number-one cloud breach</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Open storage</b><span style="font-size:.85rem">public buckets</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">IAM</b><span style="font-size:.85rem">identity is the new perimeter</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Metadata/SSRF</b><span style="font-size:.85rem">stealing cloud credentials</span></div></div>
+<h2>A new division of labour</h2><p>In the cloud, security is shared: the provider secures the underlying infrastructure, and the customer secures what they put on it — configuration, identity, data and access. The exact split depends on the model (infrastructure, platform or software as a service). Most cloud breaches are not provider failures; they are customer misconfigurations.</p>
+<h2>How cloud actually gets breached</h2><p>The headline cause is misconfiguration: a storage bucket left public, a database open to the internet, a security group allowing all traffic. The second is identity: over-privileged accounts, leaked access keys, and weak or absent MFA. Because the control plane is an API reachable from anywhere, a stolen credential or a single bad setting can expose everything, with no network to cross.</p>
+<h2>Cloud-specific attacks</h2><p>Server-side request forgery against the instance metadata service can trick a workload into handing over its cloud credentials — a flaw with outsized impact in the cloud. Exposed keys in code repositories are harvested constantly. The attack surface is identity and configuration far more than it is the network.</p>
+<h2>The defender&#x27;s response</h2><p>Treat identity as the perimeter: least-privilege IAM, MFA everywhere, short-lived credentials, no long-lived keys in code. Make storage private by default and audit for public exposure continuously. Use cloud security posture management to catch misconfiguration, enable logging (the provider&#x27;s audit trail), encrypt data, and protect the metadata service. Automate the checks, because the surface changes by the minute.</p>
+<h2>Reference card</h2><p class="meta">Cloud: how it breaches, how to defend</p><pre><code>BREACH CAUSE       EXAMPLE                DEFENCE
+Misconfiguration   public storage bucket   private by default, audit
+Over-privilege     admin keys everywhere   least-privilege IAM
+Leaked keys        secrets in a repo       short-lived creds, scan
+Weak identity      no MFA                  MFA everywhere
+Metadata/SSRF      steal instance creds    protect metadata service
+
+SHARED RESPONSIBILITY: the provider secures the cloud; you secure
+what you put in it. Most breaches are the customer&#x27;s side.</code></pre>
+<h2>The defender's countermeasures</h2><ul><li>Most cloud breaches are customer misconfiguration, not provider failure</li><li>Identity is the new perimeter — least privilege and MFA</li><li>Private-by-default storage and continuous posture auditing</li></ul>
+<h2>Exercises for your own isolated lab</h2><ul><li>Enumerate a (sandboxed) mock object-storage endpoint for public access</li><li>Trace how an SSRF reaches a metadata endpoint and why it is dangerous</li><li>Write a least-privilege policy and a public-exposure audit check</li></ul>
+<p class="meta">Tools: cloud-storage enum scripts (offline/mock), an isolated lab mock endpoint</p>
+<blockquote><b>Authorization is the line.</b> Every technique in this series is for systems you own or are authorized in writing to test, inside a lab with no route to any real network. Testing anything else can be unlawful (for example under the U.S. Computer Fraud and Abuse Act). See NIST SP 800-115, the Technical Guide to Information Security Testing and Assessment.</blockquote>
+<p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px"><a href="/ethical-hacking/part-16-things-that-were-never-meant-to-be-online">&larr; Part 16 &middot; Things That Were Never Meant to Be Online</a><a href="/ethical-hacking/part-18-slipping-past-the-perimeter-and-being-seen-anyway">Part 18 &middot; Slipping Past the Perimeter, and Being Seen Anyway &rarr;</a></p>
+</main>
+
+  <footer class="site">
+    <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
+  </footer>
+</div>
+</body>
+</html>

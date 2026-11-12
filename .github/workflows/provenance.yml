@@ -1,0 +1,75 @@
+name: Provenance
+
+# Verifies that the code in this repository is the original, signed release from IT Solutions USA.
+# Passes only when every fingerprinted file is unchanged and the manifest carries a valid signature
+# from the IT Solutions USA code-signing certificate. Any modified file turns this check red.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify signed provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # SHA-256 fingerprint of the I.T. Solutions USA Local Root CA. A certificate from any other root fails.
+      ROOT_SHA256: "D1:30:C7:1E:C3:69:06:22:6E:56:EF:08:A4:C4:07:EF:B5:11:1B:99:C1:5F:DB:4B:F0:44:6B:16:85:AC:5D:26"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Verify root, certificate, signature and file fingerprints
+        run: |
+          set -u
+          P=PROVENANCE; fail=0
+          err() { echo "::error::$1"; fail=1; }
+          for f in root-ca.pem signer-cert.pem signer-public-key.pem SHA256SUMS SHA256SUMS.sig; do
+            [ -f "$P/$f" ] || err "missing $P/$f"
+          done
+          [ "$fail" -eq 0 ] || exit 1
+
+          root=$(openssl x509 -in "$P/root-ca.pem" -noout -fingerprint -sha256 | cut -d= -f2)
+          [ "$root" = "$ROOT_SHA256" ] && echo "Root CA: I.T. Solutions USA Local Root CA (pinned fingerprint matches)" \
+            || err "root certificate is not the I.T. Solutions USA Local Root CA ($root)"
+
+          # The signature stays valid for the date it was made, so the certificate's later expiry is not checked.
+          openssl verify -no_check_time -CAfile "$P/root-ca.pem" "$P/signer-cert.pem" >/dev/null \
+            && echo "Signing certificate: $(openssl x509 -in "$P/signer-cert.pem" -noout -subject -nameopt oneline | sed 's/^subject= *//')" \
+            || err "signing certificate does not chain to the root"
+
+          openssl x509 -in "$P/signer-cert.pem" -pubkey -noout | cmp -s - "$P/signer-public-key.pem" \
+            || err "public key does not belong to the signing certificate"
+
+          openssl dgst -sha256 -verify "$P/signer-public-key.pem" -signature "$P/SHA256SUMS.sig" "$P/SHA256SUMS" >/dev/null \
+            && echo "Manifest signature: valid" || err "manifest signature is not valid"
+
+          total=$(grep -c . "$P/SHA256SUMS")
+          if sha256sum -c --quiet "$P/SHA256SUMS" > "$RUNNER_TEMP/bad.txt" 2>&1; then
+            echo "Files: all $total fingerprinted files are unchanged"
+          else
+            while IFS= read -r line; do err "changed or missing: ${line%%:*}"; done < <(grep -v ': OK$' "$RUNNER_TEMP/bad.txt" | grep -v '^sha256sum:')
+          fi
+
+          # Files added after signing are allowed but listed, so readers can see what is not covered by the signature.
+          git ls-files | grep -v '^PROVENANCE/' | grep -vx '.github/workflows/provenance.yml' | sort > "$RUNNER_TEMP/tracked.txt"
+          sed -E 's/^[0-9a-f]{64} [ *]//' "$P/SHA256SUMS" | sort > "$RUNNER_TEMP/signed.txt"
+          extra=$(comm -23 "$RUNNER_TEMP/tracked.txt" "$RUNNER_TEMP/signed.txt")
+          [ -z "$extra" ] || echo "$extra" | while IFS= read -r f; do echo "::notice::not covered by the signature: $f"; done
+
+          {
+            echo "### Provenance"
+            if [ "$fail" -eq 0 ]; then
+              echo "Original signed release of **IT Solutions USA**: $total files unchanged, signature valid, root pinned."
+            else
+              echo "**Verification failed**: this copy differs from the signed IT Solutions USA release."
+            fi
+            echo "Manifest SHA-256: \`$(sha256sum "$P/SHA256SUMS" | cut -d' ' -f1)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$fail"

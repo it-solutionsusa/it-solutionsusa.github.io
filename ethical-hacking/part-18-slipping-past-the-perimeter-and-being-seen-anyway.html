@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://it-solutionsusa.github.io/ethical-hacking/part-18-slipping-past-the-perimeter-and-being-seen-anyway">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slipping Past the Perimeter, and Being Seen Anyway · Ethical Hacking Series, Part 18 — IT Solutions USA</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Ethical Hacking Series, part 18: Slipping Past the Perimeter, and Being Seen Anyway. Firewalls, intrusion detection and decoys, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://it-solutionsusa.github.io/ethical-hacking/part-18-slipping-past-the-perimeter-and-being-seen-anyway">
+<meta property="og:title" content="Slipping Past the Perimeter, and Being Seen Anyway · Ethical Hacking Series, Part 18">
+<meta property="og:description" content="Ethical Hacking Series, part 18: Slipping Past the Perimeter, and Being Seen Anyway. Firewalls, intrusion detection and decoys, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:image" content="https://it-solutionsusa.github.io/ethical-hacking/media/part-18.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">IT Solutions USA</a>
+    <div class="tagline">IT Audit &middot; Security Engineering &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/papers/">Papers</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  
+<main>
+<span class="tag">Ethical Hacking Series &middot; Defense and Resilience</span>
+<h1>Part 18 &middot; Slipping Past the Perimeter, and Being Seen Anyway</h1>
+<p class="meta">Firewalls, intrusion detection and decoys &middot; narrated video, 1 min 6 s, captions (CC) &middot; IT Solutions USA</p>
+<video controls playsinline preload="metadata" poster="/ethical-hacking/media/part-18.jpg" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000;margin:14px 0 12px">
+      <source src="/ethical-hacking/media/part-18.mp4" type="video/mp4">
+      <track kind="captions" src="/ethical-hacking/media/part-18.vtt" srclang="en" label="English">
+    </video>
+<h2>What you will learn</h2><ul><li>Understand how IDS, firewalls, and honeypots work</li><li>See the common evasion techniques and their limits</li><li>Tune defences that resist evasion</li></ul>
+<h2>Key ideas</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 22px"><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Firewall</b><span style="font-size:.85rem">allow/deny by rule</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">IDS/IPS</b><span style="font-size:.85rem">detect / block known-bad</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Signature vs anomaly</b><span style="font-size:.85rem">known patterns vs deviation</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Honeypot</b><span style="font-size:.85rem">a decoy to catch attackers</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Evasion</b><span style="font-size:.85rem">fragmentation, tunnelling, obfuscation</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Defence in depth</b><span style="font-size:.85rem">no single control is enough</span></div></div>
+<h2>The perimeter controls</h2><p>A firewall permits or denies traffic by rule. An intrusion detection system watches for attacks and alerts; an intrusion prevention system blocks them inline. Detection is either signature-based (matching known-bad patterns, precise but blind to novelty) or anomaly-based (flagging deviation from normal, broader but noisier). A honeypot is a deliberate decoy with no legitimate use, so any contact with it is suspicious by definition.</p>
+<h2>How attackers evade</h2><p>Evasion exploits the gap between what the sensor inspects and what the target actually processes. Packet fragmentation splits an attack across segments a simple sensor reassembles differently from the host. Encryption and tunnelling hide payloads inside allowed protocols like HTTPS or DNS. Obfuscation and encoding mutate a known-bad string until the signature no longer matches.</p>
+<h2>The limits of evasion</h2><p>Evasion is never total. Fragmentation and timing tricks defeat naive sensors, not modern ones that reassemble and correlate. Tunnelling out through DNS or HTTPS still produces anomalies — odd volumes, odd destinations, odd timing — that behaviour-based monitoring catches. The arms race favours the defender who does not rely on one layer.</p>
+<h2>The defender&#x27;s response</h2><p>Layer the controls so evading one still trips another: stateful firewalls, an IPS that performs full reassembly, egress filtering (most tunnelling is outbound), TLS inspection where policy allows, and honeypots to catch what slips through. Correlate everything in a SIEM; a single evaded sensor is not a single evaded defence.</p>
+<h2>Reference card</h2><p class="meta">Perimeter controls, evasion, and the counter</p><pre><code>CONTROL     EVASION                   COUNTER
+Firewall    tunnel in allowed port     egress filtering, app-aware FW
+IDS sig     obfuscate/encode payload   anomaly detection, full reassembly
+IDS reasm   fragment/overlap packets   target-based reassembly
+Any         encrypt the payload         TLS inspection (by policy)
+Honeypot    (any touch is suspicious)   deploy decoys, alert on contact
+
+PRINCIPLE: evading one layer must not evade the defence.</code></pre>
+<h2>The defender's countermeasures</h2><ul><li>Evasion targets the sensor-vs-host gap; modern reassembly closes it</li><li>Most tunnelling is outbound — egress filtering is underrated</li><li>Layer and correlate: one evaded sensor is not a breach</li></ul>
+<h2>Exercises for your own isolated lab</h2><ul><li>Run a scan with fragmentation/timing options past a isolated lab IDS and read the alerts</li><li>Attempt a DNS/HTTP tunnel and catch it with egress monitoring</li><li>Place a honeypot service and watch it log first contact</li></ul>
+<p class="meta">Tools: nmap evasion flags, a lightweight IDS (Snort/Suricata), honeypot service, isolated segment</p>
+<blockquote><b>Authorization is the line.</b> Every technique in this series is for systems you own or are authorized in writing to test, inside a lab with no route to any real network. Testing anything else can be unlawful (for example under the U.S. Computer Fraud and Abuse Act). See NIST SP 800-115, the Technical Guide to Information Security Testing and Assessment.</blockquote>
+<p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px"><a href="/ethical-hacking/part-17-shared-responsibility-shared-risk">&larr; Part 17 &middot; Shared Responsibility, Shared Risk</a><a href="/ethical-hacking/part-19-absorbing-the-flood">Part 19 &middot; Absorbing the Flood &rarr;</a></p>
+</main>
+
+  <footer class="site">
+    <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
+  </footer>
+</div>
+</body>
+</html>

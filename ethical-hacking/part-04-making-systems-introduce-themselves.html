@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://it-solutionsusa.github.io/ethical-hacking/part-04-making-systems-introduce-themselves">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Systems Introduce Themselves · Ethical Hacking Series, Part 04 — IT Solutions USA</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Ethical Hacking Series, part 4: Making Systems Introduce Themselves. Names, shares and accounts given away by default, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://it-solutionsusa.github.io/ethical-hacking/part-04-making-systems-introduce-themselves">
+<meta property="og:title" content="Making Systems Introduce Themselves · Ethical Hacking Series, Part 04">
+<meta property="og:description" content="Ethical Hacking Series, part 4: Making Systems Introduce Themselves. Names, shares and accounts given away by default, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:image" content="https://it-solutionsusa.github.io/ethical-hacking/media/part-04.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">IT Solutions USA</a>
+    <div class="tagline">IT Audit &middot; Security Engineering &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/papers/">Papers</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  
+<main>
+<span class="tag">Ethical Hacking Series &middot; Seeing the Target</span>
+<h1>Part 04 &middot; Making Systems Introduce Themselves</h1>
+<p class="meta">Names, shares and accounts given away by default &middot; narrated video, 0 min 59 s, captions (CC) &middot; IT Solutions USA</p>
+<video controls playsinline preload="metadata" poster="/ethical-hacking/media/part-04.jpg" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000;margin:14px 0 12px">
+      <source src="/ethical-hacking/media/part-04.mp4" type="video/mp4">
+      <track kind="captions" src="/ethical-hacking/media/part-04.vtt" srclang="en" label="English">
+    </video>
+<h2>What you will learn</h2><ul><li>List users, shares, and services from exposed protocols</li><li>Understand NetBIOS, SNMP, LDAP, and SMB enumeration</li><li>Close the information leaks that enumeration depends on</li></ul>
+<h2>Key ideas</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 22px"><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Enumeration</b><span style="font-size:.85rem">active, authenticated-ish probing</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">NetBIOS/SMB</b><span style="font-size:.85rem">Windows names and shares</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">SNMP</b><span style="font-size:.85rem">default community strings leak everything</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">LDAP</b><span style="font-size:.85rem">directory of users and groups</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Banner grabbing</b><span style="font-size:.85rem">version strings from services</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Null sessions</b><span style="font-size:.85rem">anonymous access, legacy risk</span></div></div>
+<h2>What enumeration adds</h2><p>Scanning says a port is open; enumeration asks the service to describe itself. It extracts usernames, group memberships, network shares, routing tables, and software versions — the raw material for password attacks and targeted exploits. It is more intrusive than scanning and far more likely to be logged.</p>
+<h2>Protocol by protocol</h2><p>NetBIOS and SMB can reveal machine names, logged-on users and shared folders, historically through anonymous &quot;null sessions.&quot; SNMP, if left on a default community string like &quot;public&quot;, will read out interfaces, routes and sometimes credentials. LDAP exposes the directory — the org chart of accounts and groups. Each is a legitimate protocol that leaks when left open and unconfigured.</p>
+<h2>Why it matters</h2><p>A list of valid usernames turns password guessing from blind into targeted. A map of shares reveals where data lives. Enumeration is the bridge between &quot;there is a host here&quot; and &quot;here is exactly how to get in.&quot;</p>
+<h2>The defender&#x27;s response</h2><p>Disable anonymous and null-session access, change every default SNMP community string or disable SNMP, restrict LDAP queries to authenticated clients, segment management protocols onto their own network, and log enumeration-style access. Services should answer only the questions they must.</p>
+<h2>Reference card</h2><p class="meta">Enumeration surfaces and fixes</p><pre><code>PROTOCOL   LEAKS                     FIX
+SMB/NetBIOS shares, users, names      disable null sessions, SMB signing
+SNMP       interfaces, routes, creds  no default community; prefer v3
+LDAP       users, groups, org chart   require auth; limit anonymous bind
+Banners    exact software versions    suppress/standardise banners
+
+RULE: a service should answer only what it must, to who it must.</code></pre>
+<h2>The defender's countermeasures</h2><ul><li>Enumeration turns blind guessing into a targeted plan</li><li>Default SNMP strings and null sessions are classic leaks</li><li>Authenticate and segment management protocols</li></ul>
+<h2>Exercises for your own isolated lab</h2><ul><li>Enumerate SMB shares and users on the emulated Windows-like target</li><li>Query an isolated lab SNMP service left on a default community string</li><li>Re-run after the target is hardened and note what no longer answers</li></ul>
+<p class="meta">Tools: nmap scripts, smbclient / enum tools, snmp tools, emulated targets</p>
+<blockquote><b>Authorization is the line.</b> Every technique in this series is for systems you own or are authorized in writing to test, inside a lab with no route to any real network. Testing anything else can be unlawful (for example under the U.S. Computer Fraud and Abuse Act). See NIST SP 800-115, the Technical Guide to Information Security Testing and Assessment.</blockquote>
+<p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px"><a href="/ethical-hacking/part-03-mapping-what-answers">&larr; Part 03 &middot; Mapping What Answers</a><a href="/ethical-hacking/part-05-from-version-number-to-weakness">Part 05 &middot; From Version Number to Weakness &rarr;</a></p>
+</main>
+
+  <footer class="site">
+    <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.663
+Side-channel and timing attacks.
+
+2
+00:00:03.013 --> 00:00:09.221
+How a mathematically perfect cipher can still leak its key, not through the algorithm, but through the machine running it.
+
+3
+00:00:11.333 --> 00:00:13.168
+The algorithm can be perfect.
+
+4
+00:00:13.518 --> 00:00:15.630
+But it always runs on a physical machine.
+
+5
+00:00:15.980 --> 00:00:22.081
+And that machine casts a shadow: how long it takes, how much power it draws, what it emits, and what it leaves in the cache.
+
+6
+00:00:22.431 --> 00:00:25.738
+Side-channel attacks read that shadow instead of breaking the math.
+
+7
+00:00:27.867 --> 00:00:32.347
+Here is the classic laboratory setup. A computer sends commands to the card.
+
+8
+00:00:32.697 --> 00:00:37.539
+The smart card sits in a reader, and holds a private key it will never reveal directly.
+
+9
+00:00:37.889 --> 00:00:41.281
+A small resistor is placed in the power line that feeds the card.
+
+10
+00:00:41.631 --> 00:00:48.266
+An oscilloscope probe measures the voltage across that resistor, so every burst of work inside the chip appears on screen.
+
+11
+00:00:48.616 --> 00:00:53.288
+Every operation draws a little current, and the oscilloscope makes that current visible.
+
+12
+00:00:55.400 --> 00:00:57.981
+This is the trace of one signing operation.
+
+13
+00:00:58.331 --> 00:01:02.385
+The chip processes the key one bit at a time, and each step is a square.
+
+14
+00:01:02.735 --> 00:01:06.020
+When the key bit is a one, the chip also performs a multiply.
+
+15
+00:01:06.370 --> 00:01:11.213
+So the time to perform the exponentiation depends directly on the bits of the secret.
+
+16
+00:01:13.333 --> 00:01:15.275
+Now read the same trace as bits.
+
+17
+00:01:15.625 --> 00:01:20.083
+A square followed by a multiply means a one. A square on its own means a zero.
+
+18
+00:01:20.433 --> 00:01:23.057
+Bit by bit, the private key appears under the trace.
+
+19
+00:01:23.407 --> 00:01:27.311
+No mathematics was broken. The implementation simply told us.
+
+20
+00:01:29.433 --> 00:01:32.719
+Real measurements are noisy, so one trace is rarely enough.
+
+21
+00:01:33.069 --> 00:01:36.674
+The attacker repeats the measurement many times, with chosen inputs.
+
+22
+00:01:37.024 --> 00:01:40.501
+Averaged together, the noise cancels and the pattern becomes clear.
+
+23
+00:01:40.851 --> 00:01:43.646
+Statistics recovers the key one bit at a time.
+
+24
+00:01:45.767 --> 00:01:48.945
+Smart cards were an early victim of exactly this attack.
+
+25
+00:01:49.295 --> 00:01:54.522
+An attacker with physical access sends byte patterns to be signed, and times each operation.
+
+26
+00:01:54.872 --> 00:02:01.443
+The durations, and even the number of set bits in the input, correlate with the key-dependent branches inside the card.
+
+27
+00:02:01.793 --> 00:02:04.267
+With enough measurements, the private key falls out.
+
+28
+00:02:06.400 --> 00:02:12.309
+You do not need a smart card to be vulnerable. The most common timing bug is an ordinary equality check.
+
+29
+00:02:12.659 --> 00:02:18.441
+It returns the instant it finds a mismatch, so a correct first character takes slightly longer to reject.
+
+30
+00:02:18.791 --> 00:02:23.313
+An attacker measures the response time and learns the token, prefix by prefix.
+
+31
+00:02:23.663 --> 00:02:26.458
+The longer the check runs, the more of the guess was right.
+
+32
+00:02:28.567 --> 00:02:33.004
+The fix is a constant-time comparison, which always examines every byte.
+
+33
+00:02:33.354 --> 00:02:39.989
+Every language ships one: compare digest in Python, timing safe equal in Node, and constant time compare in Go.
+
+34
+00:02:40.339 --> 00:02:46.483
+Use it for tokens, message authentication codes and password hashes, anywhere a mismatch is a secret.
+
+35
+00:02:48.600 --> 00:02:56.067
+Power analysis reads key-dependent operations from current draw, and is devastating against unprotected embedded devices.
+
+36
+00:02:56.417 --> 00:03:02.027
+Electromagnetic attacks use the same idea through radiated emissions, sometimes at a distance.
+
+37
+00:03:02.377 --> 00:03:07.007
+Even the sound of a processor or a coil has leaked keys in laboratory conditions.
+
+38
+00:03:07.357 --> 00:03:13.373
+Cache attacks let one process infer another one's memory access by timing a shared processor cache.
+
+39
+00:03:13.723 --> 00:03:20.080
+And speculative execution, Spectre and Meltdown, turned processor performance features into cross-boundary leaks.
+
+40
+00:03:22.200 --> 00:03:28.963
+The first defense is constant-time code, with no secret-dependent branches and no secret-dependent memory indices.
+
+41
+00:03:29.313 --> 00:03:33.729
+Use vetted cryptographic libraries. Do not roll your own side-channel bug.
+
+42
+00:03:34.079 --> 00:03:38.857
+Blinding and masking randomize the inputs, or split the secret into random shares.
+
+43
+00:03:39.207 --> 00:03:44.989
+And for high-value keys, hardware countermeasures add noise, shielding and dedicated secure elements.
+
+44
+00:03:45.339 --> 00:03:50.800
+The unifying principle is simple: break the link between secret data and observable behavior.
+
+45
+00:03:52.900 --> 00:03:56.399
+A perfect lock on a door with a glass panel is not a secure door.
+
+46
+00:03:56.749 --> 00:03:59.821
+The machine, not just the math, is part of your threat model.

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://it-solutionsusa.github.io/bgp/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special Topics in BGP — IT Solutions USA</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="A series by IT Solutions USA: log in to the public route servers and looking glasses that carriers and exchanges run for everyone, and read the global routing table live: churn, RPKI, filtering policy, leaks and hijacks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://it-solutionsusa.github.io/bgp/">
+<meta property="og:title" content="Special Topics in BGP: Reading the Internet's Routing Table">
+<meta property="og:description" content="A series by IT Solutions USA: log in to the public route servers and looking glasses that carriers and exchanges run for everyone, and read the global routing table live: churn, RPKI, filtering policy, leaks and hijacks.">
+<meta property="og:image" content="https://it-solutionsusa.github.io/bgp/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "headline": "Special Topics in BGP", "author": {"@type": "Person", "name": "IT Solutions USA", "url": "https://it-solutionsusa.github.io/about"}, "url": "https://it-solutionsusa.github.io/bgp/", "isAccessibleForFree": true}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">IT Solutions USA</a>
+    <div class="tagline">IT Audit &middot; Security Engineering &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/papers/">Papers</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="tag">Series &middot; Networking</span>
+    <h1>Special Topics in BGP: Reading the Internet's Routing Table</h1>
+    <p class="meta">expert &middot; Advanced &middot; IT Solutions USA</p>
+
+<blockquote>Most engineers configure BGP. Few ever look at the Internet through it.</blockquote>
+
+<p>This series logs in to the public route servers and looking glasses that carriers and exchanges operate for everyone, and reads the global routing table live: how traffic really reaches a network, which providers stand in between, how leaks and hijacks show up in plain sight, and how much a single public BGP view reveals. Every chapter is hands-on: the question, the exact session, the reading of its output, and what it means for your own network. It is written for engineers who already know the protocol.</p>
+
+<h2>From the first session, 17 October 2021</h2>
+<p>One public login and one command, <code>show ip bgp summary</code>, already show this:</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 22px">
+  <div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.6rem var(--serif);color:var(--accent)">916,896</b><span style="font-size:.8rem;color:var(--fg-dim)">IPv4 prefixes in the global table</span></div>
+  <div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.6rem var(--serif);color:var(--accent)">1.14 billion</b><span style="font-size:.8rem;color:var(--fg-dim)">best-path changes: the Internet&#39;s churn</span></div>
+  <div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.6rem var(--serif);color:var(--accent)">17,810</b><span style="font-size:.8rem;color:var(--fg-dim)">RPKI-invalid paths visible at the time</span></div>
+  <div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.6rem var(--serif);color:var(--accent)">3.6 GB</b><span style="font-size:.8rem;color:var(--fg-dim)">of router memory to hold it all</span></div>
+</div>
+<p>Chapter 1 reads every one of those lines, the 57 neighbor sessions beneath them, and what that public view exposes about any network on the Internet. <a href="/bgp/ch01-1-the-session" style="color:var(--accent)">Start reading</a>.</p>
+<div class="card card-gold" style="cursor:default;border:1px solid var(--accent);background:linear-gradient(135deg, hsl(43 45% 56% / .12), hsl(0 0% 6%) 60%);margin:18px 0 8px">
+  <p style="margin:0 0 6px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)">Five years later &middot; 3 November 2026</p>
+  <h3 style="margin:0 0 8px">The Internet is far better protected</h3>
+  <p style="margin:0 0 10px;color:var(--fg)">RPKI-valid paths: <strong>32.6% → 70.8%</strong>. Paths with no ROA: <strong>67.3% → 29.1%</strong>. Invalid paths: <strong>17,810 → 5,344</strong>. All while the table grew by more than 200,000 networks.</p>
+  <p style="margin:0"><a href="/bgp/ch02-8-from-problem-to-opportunity" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Why it improved, and what is still missing &rarr;</a></p>
+</div>
+
+    <h2>Chapters</h2>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/bgp/ch01-1-the-session" style="color:inherit;text-decoration:none">1 &middot; One Login, the Whole Internet</a></h3>
+      <p>Read a public route collector line by line: the size of the Internet, its churn, its RPKI posture, how the largest carriers filter routes, and what that public view exposes about any network.</p>
+      <ol style="margin:6px 0 12px;padding-left:20px;font-size:.9rem"><li><a href="/bgp/ch01-1-the-session" style="color:var(--fg);text-decoration:none">Part 1: The Session</a></li><li><a href="/bgp/ch01-2-the-header" style="color:var(--fg);text-decoration:none">Part 2: The Header</a></li><li><a href="/bgp/ch01-3-the-neighbors" style="color:var(--fg);text-decoration:none">Part 3: The Neighbors</a></li><li><a href="/bgp/ch01-4-what-the-numbers-reveal" style="color:var(--fg);text-decoration:none">Part 4: What the Numbers Reveal</a></li><li><a href="/bgp/ch01-5-what-is-exposed" style="color:var(--fg);text-decoration:none">Part 5: What Is Exposed, and Your Turn</a></li></ol>
+      <p style="margin:0 0 8px"><a href="/bgp/ch01-1-the-session" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read Chapter 1 &rarr;</a></p>
+      <span class="date">Published 3 Nov 2026 &middot; 5 parts</span>
+    </div>
+    <div class="card card-gold" style="cursor:default">
+      <h3><a href="/bgp/ch02-1-summary-and-findings" style="color:inherit;text-decoration:none">2 &middot; Reading a Path: A Field Report</a></h3>
+      <p>A technical report from two live Route Views sessions, with twelve findings. Best-path tie-breakers, carrier communities, leaked router IDs, loose ROAs, the router&#39;s own telemetry, a fair look at leaks and possible hijacks, a proposal for secure, low-exposure peering, a command-by-command video walkthrough, and conclusions with prioritized recommendations.</p>
+      <ol style="margin:6px 0 12px;padding-left:20px;font-size:.9rem"><li><a href="/bgp/ch02-1-summary-and-findings" style="color:var(--fg);text-decoration:none">Part 1: Summary and Key Findings</a></li><li><a href="/bgp/ch02-2-anatomy-of-a-route" style="color:var(--fg);text-decoration:none">Part 2: Anatomy of a Route: 8.8.8.8</a></li><li><a href="/bgp/ch02-3-cloudflare-and-the-hidden-attributes" style="color:var(--fg);text-decoration:none">Part 3: Cloudflare 1.1.1.1 and the Attributes That Leak</a></li><li><a href="/bgp/ch02-4-reading-the-table" style="color:var(--fg);text-decoration:none">Part 4: Reading the Table: Prepending, More-Specifics and maxLength</a></li><li><a href="/bgp/ch02-5-rpki-under-the-hood" style="color:var(--fg);text-decoration:none">Part 5: RPKI Under the Hood, and What to Do About It</a></li><li><a href="/bgp/ch02-6-router-telemetry" style="color:var(--fg);text-decoration:none">Part 6: Router Telemetry: The Collector Under Load</a></li><li><a href="/bgp/ch02-7-leaks-and-possible-hijacks" style="color:var(--fg);text-decoration:none">Part 7: Leaks and Possible Hijacks, Assessed Fairly</a></li><li><a href="/bgp/ch02-8-from-problem-to-opportunity" style="color:var(--fg);text-decoration:none">Part 8: Five Years of Progress, and the Opportunity</a></li><li><a href="/bgp/ch02-9-the-proposal-secure-peering" style="color:var(--fg);text-decoration:none">Part 9: The Proposal: Secure, Low-Exposure Peering</a></li><li><a href="/bgp/ch02-10-the-session-command-by-command" style="color:var(--fg);text-decoration:none">Part 10: The Session, Command by Command</a></li><li><a href="/bgp/ch02-11-conclusion-and-recommendations" style="color:var(--fg);text-decoration:none">Part 11: Conclusion and Recommendations</a></li></ol>
+      <p style="margin:0 0 8px"><a href="/bgp/ch02-1-summary-and-findings" style="color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:.04em">Read Chapter 2 &rarr;</a></p>
+      <span class="date">Published 3 Nov 2026 &middot; 11 parts</span>
+    </div>
+
+<h2>Questions and topics</h2>
+<div class="card card-gold" style="cursor:default;border:1px solid var(--accent);background:linear-gradient(135deg, hsl(43 45% 56% / .10), hsl(0 0% 6%) 55%)">
+  <p style="color:var(--fg);font-size:.95rem;margin-top:4px">Every chapter is free to read, with the real output of every session. Questions, corrections and topics you would like covered are welcome.</p>
+  <p style="margin:14px 0 0;padding-top:12px;border-top:1px solid hsl(43 45% 56% / .25);font-size:.85rem;color:var(--fg-dim)"><strong style="color:var(--accent);font-weight:600">Watch it live.</strong> Chapter 1 and Chapter 2 each include a recording of the real session; Chapter 2 walks through every command in <a href="/bgp/ch02-10-the-session-command-by-command" style="color:var(--accent)">Part 10</a>. Write to <a href="mailto:info@it-solutionsusa.com?subject=Special%20Topics%20in%20BGP" style="color:var(--accent)">info@it-solutionsusa.com</a>.</p>
+</div>
+
+<div style="margin:30px 0 8px">
+  <a href="https://github.com/it-solutionsusa" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem;background:hsl(43 45% 56% / .12)" rel="noopener">Follow on GitHub</a>
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fit-solutionsusa.github.io%2Fbgp%2F" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem" rel="noopener" target="_blank">Share on LinkedIn</a>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fit-solutionsusa.github.io%2Fbgp%2F&amp;text=Special%20Topics%20in%20BGP%3A%20reading%20the%20Internet%27s%20routing%20table" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid hsl(43 45% 56% / .55);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem" rel="noopener" target="_blank">Share on X</a>
+</div>
+<p style="font-size:.85rem;color:var(--fg-dim)">Only public services that their operators provide for exactly this purpose are used: route collectors, route servers and looking glasses.</p>
+  </main>
+
+  <footer class="site">
+    <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
+  </footer>
+</div>
+</body>
+</html>

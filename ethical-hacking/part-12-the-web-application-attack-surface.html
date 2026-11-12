@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://it-solutionsusa.github.io/ethical-hacking/part-12-the-web-application-attack-surface">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Web Application Attack Surface · Ethical Hacking Series, Part 12 — IT Solutions USA</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Ethical Hacking Series, part 12: The Web Application Attack Surface. How modern web apps fail, by category, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://it-solutionsusa.github.io/ethical-hacking/part-12-the-web-application-attack-surface">
+<meta property="og:title" content="The Web Application Attack Surface · Ethical Hacking Series, Part 12">
+<meta property="og:description" content="Ethical Hacking Series, part 12: The Web Application Attack Surface. How modern web apps fail, by category, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:image" content="https://it-solutionsusa.github.io/ethical-hacking/media/part-12.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">IT Solutions USA</a>
+    <div class="tagline">IT Audit &middot; Security Engineering &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/papers/">Papers</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  
+<main>
+<span class="tag">Ethical Hacking Series &middot; The Application Layer</span>
+<h1>Part 12 &middot; The Web Application Attack Surface</h1>
+<p class="meta">How modern web apps fail, by category &middot; narrated video, 0 min 58 s, captions (CC) &middot; IT Solutions USA</p>
+<video controls playsinline preload="metadata" poster="/ethical-hacking/media/part-12.jpg" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000;margin:14px 0 12px">
+      <source src="/ethical-hacking/media/part-12.mp4" type="video/mp4">
+      <track kind="captions" src="/ethical-hacking/media/part-12.vtt" srclang="en" label="English">
+    </video>
+<h2>What you will learn</h2><ul><li>Map the main web-application attack classes</li><li>Understand injection, broken auth, and XSS</li><li>Defend with validation, encoding, and least privilege</li></ul>
+<h2>Key ideas</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 22px"><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Input validation</b><span style="font-size:.85rem">never trust client data</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Injection</b><span style="font-size:.85rem">data interpreted as command</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">XSS</b><span style="font-size:.85rem">inject script into a page</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Broken auth/access</b><span style="font-size:.85rem">weak identity and authorisation</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">IDOR</b><span style="font-size:.85rem">change an ID, see another&#x27;s data</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">OWASP Top 10</b><span style="font-size:.85rem">the canonical risk list</span></div></div>
+<h2>Where most breaches live</h2><p>The application is the richest attack surface, because it is custom code exposed directly to the internet. The OWASP Top 10 catalogues the recurring classes, and almost all of them reduce to one root cause: the application trusts input, or context, that it should not.</p>
+<h2>The major classes</h2><p>Injection (including SQL injection, the next part) occurs when user input is interpreted as a command. Cross-site scripting injects script into a page so it runs in another user&#x27;s browser. Broken authentication and broken access control let users become someone else or reach data that is not theirs — insecure direct object references (changing an ID in a URL) are the classic example. Security misconfiguration and vulnerable components round out the list.</p>
+<h2>How attackers work</h2><p>Map the application: every input, parameter, cookie and endpoint. Fuzz them with unexpected values and watch for errors, reflected input, or changed behaviour. Each anomaly is a candidate vulnerability. A proxy sits between browser and server to inspect and tamper with every request.</p>
+<h2>The defender&#x27;s response</h2><p>Validate and sanitise all input against an allow-list; encode output for its context so data never becomes code; use parameterised queries; enforce authorisation on the server for every request, never trusting a hidden field or client-side check; manage sessions securely (part 10); and keep frameworks patched. Secure development, not a bolted-on scan, is the real control.</p>
+<h2>Reference card</h2><p class="meta">Web-app risks (OWASP-style) and defences</p><pre><code>RISK               ATTACK                 DEFENCE
+Injection          input becomes command   parameterise, validate
+XSS                script into the page    output-encode, CSP
+Broken access      reach others&#x27; data      server-side authz checks
+IDOR               change an ID in the URL  authorise every object
+Broken auth        weak login/session      MFA, secure sessions
+Misconfiguration   defaults, verbose errors harden, hide stack traces</code></pre>
+<h2>The defender's countermeasures</h2><ul><li>Almost every web flaw is misplaced trust in input or context</li><li>Authorisation must be enforced server-side, per request</li><li>Validate input, encode output, parameterise queries</li></ul>
+<h2>Exercises for your own isolated lab</h2><ul><li>Map inputs on an isolated lab web app and fuzz them for errors and reflection</li><li>Exploit a reflected XSS and an IDOR on the deliberately vulnerable app</li><li>Apply validation, output encoding and server-side authz, then re-test</li></ul>
+<p class="meta">Tools: a local intercepting proxy, curl, the deliberately vulnerable isolated lab app</p>
+<blockquote><b>Authorization is the line.</b> Every technique in this series is for systems you own or are authorized in writing to test, inside a lab with no route to any real network. Testing anything else can be unlawful (for example under the U.S. Computer Fraud and Abuse Act). See NIST SP 800-115, the Technical Guide to Information Security Testing and Assessment.</blockquote>
+<p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px"><a href="/ethical-hacking/part-11-the-platform-under-the-app">&larr; Part 11 &middot; The Platform Under the App</a><a href="/ethical-hacking/part-13-when-input-rewrites-the-query">Part 13 &middot; When Input Rewrites the Query &rarr;</a></p>
+</main>
+
+  <footer class="site">
+    <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
+  </footer>
+</div>
+</body>
+</html>
