@@ -98,7 +98,7 @@
 addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;
 setTimeout(function(){var h=document.getElementById('hero');if(!h)return;var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;
 v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';v.poster='/media/hero/hero-poster.jpg';
-[['webm','video/webm'],['mp4','video/mp4']].forEach(function(x){var s=document.createElement('source');s.src='/media/hero/hero.'+x[0];s.type=x[1];v.appendChild(s)});
+[['/media/hero/hero.webm','video/webm'],['/media/hero/hero.mp4','video/mp4']].forEach(function(x){var s=document.createElement('source');s.src=x[0];s.type=x[1];v.appendChild(s)});
 v.addEventListener('loadedmetadata',function(){v.playbackRate=.5;v.play().catch(function(){})});h.insertBefore(v,h.firstChild)},800)});
 </script>
 </body>
