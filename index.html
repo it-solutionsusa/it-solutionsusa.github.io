@@ -25,6 +25,15 @@
 <link rel="stylesheet" href="/style.css">
 <style>
 .hero{text-align:left;margin:4px 0 8px}
+.hero.vid{position:relative;overflow:hidden;border:1px solid hsl(43 45% 56% / .35);border-radius:14px;padding:150px 30px 30px;margin:6px 0 10px;background:#000 url(/media/hero/hero-poster.jpg) center/cover no-repeat;box-shadow:0 18px 50px -24px hsl(43 45% 30% / .55)}
+.hero.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;filter:brightness(1.25);z-index:0}
+.hero.vid::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,hsl(0 0% 4%) 2%,hsl(0 0% 4% / .55) 45%,hsl(0 0% 4% / .05) 100%),linear-gradient(to right,hsl(0 0% 4% / .75),transparent 70%)}
+.hero.vid>*{position:relative;z-index:2}
+.hero.vid .live{position:absolute;top:16px;right:18px;margin:0;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:7px}
+.hero.vid .live i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:hp 1.8s ease-in-out infinite}
+@keyframes hp{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.hero.vid .live i{animation:none}}
+@media (max-width:560px){.hero.vid{padding:120px 20px 22px}.hero.vid .live{top:12px;right:12px}}
 .hero .role{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
 .hero h1{margin:0 0 8px}
 .hero .pitch{font-family:var(--serif);font-size:1.3rem;line-height:1.45;margin:0 0 10px}
@@ -65,7 +74,8 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero vid" id="hero">
+      <p class="live" aria-hidden="true"><i></i>Continuous threat monitoring</p>
       <p class="role">IT audit &middot; Miami, FL</p>
       <h1>IT Solutions USA</h1>
       <p class="pitch">Audit findings that are precise. Remediation that is practical.</p>
@@ -83,5 +93,13 @@
     <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
   </footer>
 </div>
+<script>
+/* Hero video: starts only after the page has loaded (never slows first paint); data-saver visitors keep the still poster (same as it-solutionsusa.com). */
+addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;
+setTimeout(function(){var h=document.getElementById('hero');if(!h)return;var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;
+v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';v.poster='/media/hero/hero-poster.jpg';
+[['webm','video/webm'],['mp4','video/mp4']].forEach(function(x){var s=document.createElement('source');s.src='/media/hero/hero.'+x[0];s.type=x[1];v.appendChild(s)});
+v.addEventListener('loadedmetadata',function(){v.playbackRate=.5;v.play().catch(function(){})});h.insertBefore(v,h.firstChild)},800)});
+</script>
 </body>
 </html>
