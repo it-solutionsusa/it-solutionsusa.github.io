@@ -33,6 +33,13 @@
 .hero.vid .live i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:hp 1.8s ease-in-out infinite}
 @keyframes hp{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.hero.vid .live i{animation:none}}
+.feat{margin:30px 0 6px;border:1px solid hsl(43 45% 56% / .30);border-radius:12px;background:var(--card);overflow:hidden}
+.feat video{display:block;width:100%;height:auto;background:#000;aspect-ratio:16/9}
+.feat .fb{padding:16px 20px 18px}
+.feat .ftag{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.feat h3{font-family:var(--serif);margin:0 0 6px;font-size:1.2rem;line-height:1.35}
+.feat p{margin:0 0 10px;color:var(--fg-dim);font-size:.92rem;line-height:1.55}
+.feat a.more{color:var(--accent);text-decoration:none;font-size:.9rem}
 @media (max-width:560px){.hero.vid{padding:120px 20px 22px}.hero.vid .live{top:12px;right:12px}}
 .hero .role{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
 .hero h1{margin:0 0 8px}
@@ -80,6 +87,20 @@
       <h1>IT Solutions USA</h1>
       <p class="pitch">Audit findings that are precise. Remediation that is practical.</p>
       <p class="sub">Hands-on engineering depth behind every finding: networks, Active Directory, VMware, Oracle and DB2, and the frameworks auditors are held to.</p>
+    </section>
+
+    <section class="feat" aria-labelledby="feat-ibm">
+      <video controls preload="none" width="1920" height="1080" poster="/articles/gh-ibm-powerha-poster-gold.jpg">
+        <source src="/articles/gh-ibm-powerha-video.mp4" type="video/mp4">
+        <track kind="captions" src="/articles/gh-ibm-powerha-video.vtt" srclang="en" label="English">
+        <a href="/articles/gh-ibm-powerha-video.mp4">Download the video (MP4)</a>
+      </video>
+      <div class="fb">
+        <p class="ftag">Featured video &middot; IBM i high availability &middot; 5 min 17 s</p>
+        <h3 id="feat-ibm">IBM PowerHA Storage Replication vs. Journal-Based Replication</h3>
+        <p>IBM PowerHA replicates at the SAN block level; Journal-Based Replication works inside the operating system at the object level. That one architectural difference explains everything downstream: RPO predictability, bandwidth, damaged-object handling and recovery. Ten illustrated scenes, with the trade-offs of each approach, narrated with captions.</p>
+        <a class="more" href="/articles/gh-ibm-powerha-vs-journal-based-replication">Read the full technical comparison &rarr;</a>
+      </div>
     </section>
 
     <div class="sec"><span>Start here</span><i></i></div>
