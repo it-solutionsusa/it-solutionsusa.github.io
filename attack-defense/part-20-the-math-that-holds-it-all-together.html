@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://it-solutionsusa.github.io/attack-defense/part-20-the-math-that-holds-it-all-together">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Math That Holds It All Together · Attack and Defense Series, Part 20 — IT Solutions USA</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Attack and Defense Series, part 20: The Math That Holds It All Together. Cryptography and how it fails in practice, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://it-solutionsusa.github.io/attack-defense/part-20-the-math-that-holds-it-all-together">
+<meta property="og:title" content="The Math That Holds It All Together · Attack and Defense Series, Part 20">
+<meta property="og:description" content="Attack and Defense Series, part 20: The Math That Holds It All Together. Cryptography and how it fails in practice, explained from the attacker&#x27;s and the defender&#x27;s side.">
+<meta property="og:image" content="https://it-solutionsusa.github.io/attack-defense/media/part-20.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZK50T0JFT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BZK50T0JFT");gtag("config","G-CG7YJ7E3Q7");</script>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">IT Solutions USA</a>
+    <div class="tagline">IT Audit &middot; Security Engineering &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/papers/">Papers</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  
+<main>
+    <img class="gold-banner" src="/img/itsusa-gold-banner.jpg" width="1600" height="420" alt="IT Solutions USA: data center and team" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid hsl(43 45% 56% / .35);margin:0 0 24px">
+<span class="tag">Attack and Defense Series &middot; Defense and Resilience</span>
+<h1>Part 20 &middot; The Math That Holds It All Together</h1>
+<p class="meta">Cryptography and how it fails in practice &middot; narrated video, 1 min 3 s, captions (CC) &middot; IT Solutions USA</p>
+<video controls playsinline preload="metadata" poster="/attack-defense/media/part-20-gold.jpg" style="display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000;margin:14px 0 12px">
+      <source src="/attack-defense/media/part-20.mp4" type="video/mp4">
+      <track kind="captions" src="/attack-defense/media/part-20.vtt" srclang="en" label="English">
+    </video>
+<h2>What you will learn</h2><ul><li>Understand symmetric, asymmetric, and hashing</li><li>See how crypto is used — and how it is misused</li><li>Apply cryptography correctly in practice</li></ul>
+<h2>Key ideas</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 22px"><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Symmetric</b><span style="font-size:.85rem">one shared key, fast</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Asymmetric</b><span style="font-size:.85rem">key pair, solves key exchange</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Hashing</b><span style="font-size:.85rem">one-way integrity fingerprint</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Digital signature</b><span style="font-size:.85rem">authenticity + integrity</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">PKI / certificates</b><span style="font-size:.85rem">binding keys to identities</span></div><div style="border:1px solid hsl(43 45% 56% / .30);border-top:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:hsl(0 0% 6%)"><b style="display:block;font:1.05rem var(--serif);color:var(--accent)">Misuse</b><span style="font-size:.85rem">where real systems fail</span></div></div>
+<h2>The three tools</h2><p>Cryptography rests on three primitives. Symmetric encryption (AES) uses one shared key — fast, but the key must somehow be shared. Asymmetric encryption (RSA, elliptic curve) uses a public/private key pair, solving the key-exchange problem and enabling digital signatures. Hashing (SHA-2, SHA-3) is one-way: it produces a fixed fingerprint for integrity, not for encryption. Real systems combine all three.</p>
+<h2>How they work together</h2><p>TLS, the protocol behind HTTPS, is the canonical example: asymmetric cryptography authenticates the server and exchanges a key, then fast symmetric encryption protects the session, while hashing and signatures guarantee integrity and authenticity. A public key infrastructure of certificates and authorities binds public keys to real identities so you know whom you are talking to.</p>
+<h2>Why crypto fails in practice</h2><p>The mathematics is rarely broken; the implementation is. Failures come from weak or obsolete algorithms (MD5, SHA-1, DES), bad key management (hardcoded or reused keys), weak randomness, missing certificate validation, and rolling your own instead of using vetted libraries. Attackers also wait: data harvested today can be decrypted later if the algorithm weakens — the motivation behind post-quantum cryptography.</p>
+<h2>The defender&#x27;s response</h2><p>Use strong, current, standard algorithms and vetted libraries — never invent your own. Manage keys properly: generate with strong randomness, store in a keystore or hardware part, rotate, and never commit them to code. Validate certificates. Encrypt data in transit and at rest. And plan for algorithm agility, so you can migrate as the ground shifts.</p>
+<h2>Reference card</h2><p class="meta">The three primitives and their jobs</p><pre><code>PRIMITIVE      EXAMPLE        JOB
+Symmetric      AES-256         fast bulk encryption (shared key)
+Asymmetric     RSA / ECC       key exchange + digital signatures
+Hashing        SHA-256         one-way integrity fingerprint
+Signature      sign w/ priv    authenticity + integrity
+PKI            certificates    bind public keys to identities
+
+FAIL POINTS: weak algos, bad keys, no cert validation, DIY crypto.</code></pre>
+<h2>The defender's countermeasures</h2><ul><li>Three primitives — symmetric, asymmetric, hashing — combine in TLS</li><li>Crypto fails at implementation and key management, not the math</li><li>Use vetted libraries and standard algorithms; never roll your own</li></ul>
+<h2>Exercises for your own isolated lab</h2><ul><li>Hash and verify files; show how one changed byte changes the digest</li><li>Encrypt/decrypt with symmetric and asymmetric tools and compare</li><li>Generate a key pair, sign and verify, and inspect a certificate</li></ul>
+<p class="meta">Tools: openssl, hashing tools, an isolated lab shell</p>
+<blockquote><b>Authorization is the line.</b> Every technique in this series is for systems you own or are authorized in writing to test, inside a lab with no route to any real network. Testing anything else can be unlawful (for example under the U.S. Computer Fraud and Abuse Act). See NIST SP 800-115, the Technical Guide to Information Security Testing and Assessment.</blockquote>
+<p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px"><a href="/attack-defense/part-19-absorbing-the-flood">&larr; Part 19 &middot; Absorbing the Flood</a><a href="/attack-defense/">Series home &rarr;</a></p>
+</main>
+
+  <footer class="site">
+    <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
+  </footer>
+</div>
+</body>
+</html>

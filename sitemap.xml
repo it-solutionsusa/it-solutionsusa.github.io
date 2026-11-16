@@ -108,7 +108,7 @@
   <url><loc>https://it-solutionsusa.github.io/bgp/ch02-8-from-problem-to-opportunity</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://it-solutionsusa.github.io/bgp/ch02-9-the-proposal-secure-peering</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://it-solutionsusa.github.io/dmarc/</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://it-solutionsusa.github.io/index-az</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://it-solutionsusa.github.io/license</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://it-solutionsusa.github.io/networking/</loc><lastmod>2026-11-10</lastmod></url>
@@ -122,25 +122,25 @@
   <url><loc>https://it-solutionsusa.github.io/search</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://it-solutionsusa.github.io/stack</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://it-solutionsusa.github.io/vmware/</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-01-permission-is-the-whole-difference</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-02-reading-the-target-before-touching-it</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-03-mapping-what-answers</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-04-making-systems-introduce-themselves</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-05-from-version-number-to-weakness</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-06-the-human-front-door</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-07-access-escalation-persistence</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-08-hostile-code-and-how-to-catch-it</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-09-listening-on-the-wire</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-10-stealing-a-logged-in-session</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-11-the-platform-under-the-app</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-12-the-web-application-attack-surface</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-13-when-input-rewrites-the-query</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-14-the-network-with-no-cable</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-15-the-computer-in-every-pocket</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-16-things-that-were-never-meant-to-be-online</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-17-shared-responsibility-shared-risk</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-18-slipping-past-the-perimeter-and-being-seen-anyway</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-19-absorbing-the-flood</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://it-solutionsusa.github.io/ethical-hacking/part-20-the-math-that-holds-it-all-together</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-01-permission-is-the-whole-difference</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-02-reading-the-target-before-touching-it</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-03-mapping-what-answers</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-04-making-systems-introduce-themselves</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-05-from-version-number-to-weakness</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-06-the-human-front-door</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-07-access-escalation-persistence</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-08-hostile-code-and-how-to-catch-it</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-09-listening-on-the-wire</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-10-stealing-a-logged-in-session</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-11-the-platform-under-the-app</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-12-the-web-application-attack-surface</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-13-when-input-rewrites-the-query</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-14-the-network-with-no-cable</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-15-the-computer-in-every-pocket</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-16-things-that-were-never-meant-to-be-online</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-17-shared-responsibility-shared-risk</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-18-slipping-past-the-perimeter-and-being-seen-anyway</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-19-absorbing-the-flood</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://it-solutionsusa.github.io/attack-defense/part-20-the-math-that-holds-it-all-together</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://it-solutionsusa.github.io/audit/platform/</loc><lastmod>2026-11-12</lastmod></url>
 </urlset>
