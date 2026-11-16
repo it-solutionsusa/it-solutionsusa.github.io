@@ -5,8 +5,8 @@ Proof of authorship and integrity for this repository.
 | Item | Value |
 |---|---|
 | Files fingerprinted | 522 |
-| SHA256SUMS SHA-256 | `2d964993e222949f894f0139421f061277cff87f43518cab028d34009bb1e02a` |
-| Signed by | IT Solutions USA Code Signing (certificate serial `7EC4146402A96229C568DC85D7A95A782653CB92`), issued by I.T. Solutions USA Local Root CA |
+| SHA256SUMS SHA-256 | `9db569630e4c79e3f7a45190fef8d832ff41dccb1c405a8b8c8d1a5afe3fce72` |
+| Signed by | IT Solutions USA Code Signing (certificate serial `096BA77BAC684500AB915CCEAA808817CB43411E`), issued by I.T. Solutions USA Local Root CA |
 | Timestamp | OpenTimestamps, anchored in the Bitcoin blockchain |
 
 ## Quick check (one command)

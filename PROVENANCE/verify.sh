@@ -4,7 +4,7 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 P=PROVENANCE
-ROOT_SHA256="D1:30:C7:1E:C3:69:06:22:6E:56:EF:08:A4:C4:07:EF:B5:11:1B:99:C1:5F:DB:4B:F0:44:6B:16:85:AC:5D:26"
+ROOT_SHA256="81:E6:9F:7E:BD:5C:7F:C0:06:A6:45:E0:08:59:EA:E6:4B:3A:81:B0:8C:E9:87:6D:35:F5:83:7C:70:58:AF:AC"
 if [ -t 1 ]; then G=$'\e[1;32m'; R=$'\e[1;31m'; Y=$'\e[1;33m'; D=$'\e[0;90m'; N=$'\e[0m'; else G=; R=; Y=; D=; N=; fi
 ok=1
 pass() { printf '%sPASS%s  %s\n' "$G" "$N" "$1"; }
