@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.700 --> 00:03.025
+A system writes down who comes to the door.
+
+00:03.375 --> 00:07.258
+The authentication log is often the clearest account of an intrusion.
+
+00:09.367 --> 00:11.159
+We read it straight from the image.
+
+00:11.509 --> 00:16.842
+Three failed passwords from one address, seconds apart — a machine guessing, not a person mistyping.
+
+00:17.192 --> 00:21.523
+Then, at eleven seconds past, a password is accepted from that same address.
+
+00:21.873 --> 00:28.678
+Eighty-five seconds later that account uses sudo to read the shadow file, where every account’s password hash is kept.
+
+00:30.800 --> 00:33.211
+The log turns a suspicion into a sequence.
+
+00:33.561 --> 00:37.315
+A brute force, a success, and a privileged grab — all time-stamped.

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://it-solutionsusa.github.io/forensics/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Forensics Series — IT Solutions USA</title>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="description" content="Digital Forensics Series by IT Solutions USA: one intrusion case worked end to end with open-source tools — imaging and hashing, file systems and deleted data, logs, browser history, timelines, network, email and a reproducible report. Every clip shows real captured lab output.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://it-solutionsusa.github.io/forensics/">
+<meta property="og:title" content="Digital Forensics Series">
+<meta property="og:description" content="One intrusion case, worked end to end with open-source tools. Real captured output in every clip.">
+<meta property="og:image" content="https://it-solutionsusa.github.io/forensics/media/part-00-overview-gold.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XW6ZJ72RJG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-XW6ZJ72RJG");gtag("config","G-BZK50T0JFT");</script>
+<style>
+.vid{display:block;width:100%;height:auto;border:1px solid hsl(43 45% 56% / .35);border-radius:10px;background:#000;margin:14px 0 6px}
+.pending{border:1px solid hsl(43 45% 56% / .22);border-left:3px solid hsl(43 45% 56% / .5);border-radius:8px;padding:12px 16px;margin:12px 0;background:hsl(0 0% 5%);color:var(--fg-dim)}
+.pending b{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">IT Solutions USA</a>
+    <div class="tagline">IT Audit &middot; Security Engineering &middot; Infrastructure</div>
+    <div style="clear:both;"></div>
+    <div class="rule"></div>
+    <nav class="top">
+      <a href="/about">About</a>
+      <a href="/audit/">Audit &amp; Compliance</a>
+      <a href="/attack-defense/">Attack &amp; Defense</a>
+      <a href="/vmware/">VMware</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/papers/">Papers</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <img class="gold-banner" src="/img/itsusa-gold-banner.jpg" width="1600" height="420" alt="IT Solutions USA: data center and team" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid hsl(43 45% 56% / .35);margin:0 0 24px">
+    <span class="tag">Digital Forensics Series</span>
+    <h1>Digital Forensics Series</h1>
+    <p class="meta">Series &middot; fourteen narrated parts &middot; one case, end to end &middot; open-source tools &middot; IT Solutions USA</p>
+    <p>A hands-on introduction to digital forensics — recovering what a disk remembers after an incident, and doing it so the result holds up. The series follows <strong>one intrusion case</strong> from a sealed disk image to a reproducible report: imaging and hashing, partitions and file systems, deleted and carved data, authentication logs, browser history, a super-timeline, network and email, anti-forensics, and the manifest that makes it all repeatable. <strong>Every clip shows the real output captured on the lab.</strong></p>
+
+    <div class="callout warn" style="border:1px solid hsl(43 45% 56% / .5);border-radius:10px;padding:14px 18px;margin:18px 0;background:hsl(0 0% 5%)">
+      <strong>Lawful and synthetic.</strong> All evidence is self-built for an isolated lab; every address uses the documentation ranges (RFC&nbsp;5737) and <code>.example</code> names. Forensics on systems and data you are not authorized to examine can be unlawful. See NIST <a href="https://csrc.nist.gov/pubs/sp/800/86/final" style="color:var(--accent)">SP&nbsp;800-86</a>.
+    </div>
+
+    <h2>The series</h2>
+    <p>The case: a Linux host broken into over SSH. An address brute-forces an account, gets in, reads the password file as root, pulls a payload, copies a document out to the attacker, deletes the original, leaves a key for re-entry, and clears the shell history. Each part below recovers one part of that story with a different open-source tool, over its real output.</p>
+
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-00-overview-gold.jpg">
+      <source src="/forensics/media/part-00-overview.mp4" type="video/mp4">
+      <track kind="captions" src="/forensics/media/part-00-overview.vtt" srclang="en" label="English">
+    </video>
+    <p class="meta">Series overview &middot; 59 s &middot; captions (CC)</p>
+
+    <h3 style="margin-top:30px">Masterclass — The Complete Lab</h3>
+    <p>The whole case worked end to end in one terminal: every command, in order, over its real captured output — acquire and verify, volume layout, the file-system walk, carving, hashing, the authentication log, browser history, anti-forensics, persistence, the super-timeline and the final manifest.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-lab-complete-gold.jpg">
+      <source src="/forensics/media/part-lab-complete.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-lab-complete.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">The Complete Lab</b> &middot; 1 min 59 s &middot; one intrusion, eleven stages, real output &middot; captions (CC)</p>
+
+    <!-- ACT I -->
+    <h3 style="margin-top:30px">Act I — Foundations</h3>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-01-gold.jpg">
+      <source src="/forensics/media/part-01.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-01.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 01 · First, Do No Harm</b> &middot; 38 s &middot; forensic soundness and chain of custody — work on a copy, never the original.</p>
+
+    <!-- ACT II -->
+    <h3 style="margin-top:30px">Act II — Acquisition</h3>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-02-gold.jpg">
+      <source src="/forensics/media/part-02.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-02.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 02 · Making a Perfect Copy</b> &middot; 34 s &middot; bit-for-bit imaging and the SHA-256 that proves nothing changed.</p>
+    <div class="pending"><b>Part 03 · The Volatile Hour</b> &amp; <b>Part 04 · Evidence in the Field</b> — memory acquisition and live triage. Documented as method; <b>pending a RAM capture</b>, so not shown as a case finding.</div>
+
+    <!-- ACT III -->
+    <h3 style="margin-top:30px">Act III — Disk &amp; File System</h3>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-05-gold.jpg">
+      <source src="/forensics/media/part-05.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-05.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 05 · The Map Beneath the Drive</b> &middot; 31 s &middot; the partition table and the offset every later tool needs.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-06-gold.jpg">
+      <source src="/forensics/media/part-06.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-06.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 06 · How File Systems Remember</b> &middot; 38 s &middot; walking the file system; hidden files and a planted SSH key.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-07-gold.jpg">
+      <source src="/forensics/media/part-07.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-07.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 07 · Bringing Back the Deleted</b> &middot; 38 s &middot; why ext4 resists recovery, and carving the raw image instead.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-08-gold.jpg">
+      <source src="/forensics/media/part-08.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-08.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 08 · What the File Really Is</b> &middot; 40 s &middot; signatures, hashing and known-file filtering.</p>
+
+    <!-- ACT IV -->
+    <h3 style="margin-top:30px">Act IV — Operating-System Artifacts</h3>
+    <div class="pending"><b>Part 09 · The Registry Confesses</b> — Windows registry forensics. Documented as method; <b>pending Windows evidence</b>.</div>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-10-gold.jpg">
+      <source src="/forensics/media/part-10.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-10.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 10 · Every Action Logged</b> &middot; 39 s &middot; the auth log: a brute force, a success, and a root grab.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-11-gold.jpg">
+      <source src="/forensics/media/part-11.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-11.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 11 · Where the User Has Been</b> &middot; 33 s &middot; the browser history database and the exfiltration trail.</p>
+    <div class="pending"><b>Part 12 · The Other Systems</b> — Linux and macOS artifacts. In this case the whole host <em>is</em> Linux, so Parts 06, 10, 11 and 19 already work these artifacts directly.</div>
+
+    <!-- ACT V -->
+    <h3 style="margin-top:30px">Act V — Memory &amp; Timelines</h3>
+    <div class="pending"><b>Part 13 · Reading a Frozen Mind</b> &amp; <b>Part 14 · Hiding in RAM</b> — memory forensics with Volatility 3 (installed and verified on the lab). Documented as method; <b>pending a RAM image</b>.</div>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-15-gold.jpg">
+      <source src="/forensics/media/part-15.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-15.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 15 · Putting Time in Order</b> &middot; 36 s &middot; merging files, logs and apps into one super-timeline.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-16-gold.jpg">
+      <source src="/forensics/media/part-16.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-16.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 16 · One Story From Many Clocks</b> &middot; 36 s &middot; corroborating the intrusion across independent sources.</p>
+
+    <!-- ACT VI -->
+    <h3 style="margin-top:30px">Act VI — Network, Email &amp; the Report</h3>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-17-gold.jpg">
+      <source src="/forensics/media/part-17.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-17.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 17 · Packets Don't Forget</b> &middot; 33 s &middot; reading a capture by protocol and recovering intent.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-18-gold.jpg">
+      <source src="/forensics/media/part-18.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-18.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 18 · Tracing a Message</b> &middot; 33 s &middot; email headers and the Received chain to the true origin.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-19-gold.jpg">
+      <source src="/forensics/media/part-19.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-19.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 19 · When They Try to Erase It</b> &middot; 36 s &middot; anti-forensics: recovering a cleared shell history.</p>
+    <video class="vid" controls playsinline preload="metadata" poster="/forensics/media/part-20-gold.jpg">
+      <source src="/forensics/media/part-20.mp4" type="video/mp4"><track kind="captions" src="/forensics/media/part-20.vtt" srclang="en" label="English"></video>
+    <p class="meta"><b style="color:var(--accent)">Part 20 · The Report That Holds Up</b> &middot; 32 s &middot; reproducibility and the SHA-256 manifest.</p>
+
+    <h2 style="margin-top:34px">Command reference at a glance</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Stage</th><th>Tool</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>Verify the image</td><td><code>sha256sum -c</code></td><td>the copy is identical, now and later</td></tr>
+        <tr><td>Partition layout</td><td><code>mmls</code></td><td>where the file system begins (offset)</td></tr>
+        <tr><td>File-system walk</td><td><code>fls -r -o 2048</code></td><td>every file, hidden and deleted</td></tr>
+        <tr><td>Recover / carve</td><td><code>icat</code> &middot; <code>strings</code> &middot; <code>foremost</code></td><td>deleted content, even when metadata is gone</td></tr>
+        <tr><td>Hash &amp; identify</td><td><code>hashdeep</code> &middot; <code>file</code></td><td>identity and true type of each file</td></tr>
+        <tr><td>Auth log</td><td><code>cat var/log/auth.log</code></td><td>brute force, success, privileged commands</td></tr>
+        <tr><td>Browser history</td><td><code>sqlite3</code></td><td>visited URLs with timestamps</td></tr>
+        <tr><td>Super-timeline</td><td><code>log2timeline</code> &middot; <code>psort</code></td><td>all sources on one clock</td></tr>
+        <tr><td>Network</td><td><code>tshark -z io,phs</code></td><td>protocol mix and DNS intent</td></tr>
+        <tr><td>Email</td><td><code>grep '^Received:'</code></td><td>the true originating address</td></tr>
+        <tr><td>Report</td><td><code>find | xargs sha256sum</code></td><td>a manifest anyone can reproduce</td></tr>
+      </tbody>
+    </table></div>
+
+    <p style="margin-top:22px"><a href="/attack-defense/" style="color:var(--accent)">&#8592; Attack &amp; Defense Series</a> &middot; <a href="/" style="color:var(--accent)">All articles</a></p>
+    <p style="font-size:.85rem;color:var(--fg-dim)">Narration is synthesized speech (Kokoro neural voice). Evidence is synthetic; example addresses use the documentation ranges (RFC&nbsp;5737) and .example names. In the videos each part is titled "Phase", with the same numbers as the parts on this page. Open-source tools only. Text and videos &copy; 2026 IT Solutions USA.</p>
+  </main>
+
+  <footer class="site">
+    <p>&copy; 2026 IT Solutions USA. All rights reserved. Code samples are released under the <a href="/license">MIT License</a>. Educational content only, not professional or legal advice. &middot; <a href="https://github.com/it-solutionsusa">github.com/it-solutionsusa</a></p>
+  </footer>
+</div>
+</body>
+</html>
